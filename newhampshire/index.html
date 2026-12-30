@@ -73,14 +73,14 @@ const JOBS=[
 {n:2,day:0,st:'93 Gulf Rd',town:'Derry',pole:'119-8',work:'Take down',ok:1,at:[1471,767],time:'5:44 PM'},
 {n:3,day:0,st:'Horizon Dr',town:'Londonderry',pole:'32B-2, 6214376',work:'Take down',ok:1,at:[436,889],time:'9:19 PM'},
 {n:4,day:1,st:'Lakeside Dr, near 3',town:'Sandown',pole:'-2 / 40T / 65T, 10 / 12',work:'Take down',ok:1,at:[2061,288],time:'8:06 AM',off:[-15,17]},
-{n:5,day:1,st:'2 Woodhenge Cir',town:'Londonderry',pole:'64 1/12',tel:'105 1/2',work:'',ok:1,at:[395,284],time:'12:16 PM',off:[12,-16]},
-{n:6,day:1,st:'Bartley Hill Rd, near 17',town:'Londonderry',pole:'6',tel:'6',work:'',ok:1,at:[224,327],time:'4:05 PM',off:[-10,17]},
+{n:5,day:1,st:'2 Woodhenge Cir',town:'Londonderry',pole:'64 1/12',tel:'105 1/2',work:'Take down',ok:1,at:[395,284],time:'12:16 PM',off:[12,-16]},
+{n:6,day:1,st:'Bartley Hill Rd, near 17',town:'Londonderry',pole:'6',tel:'6',work:'Take down',ok:1,at:[224,327],time:'4:05 PM',off:[-10,17]},
 {n:7,day:2,st:'Scobie Pond Rd, near 60',town:'Derry',work:'Remove limb',ok:1,at:[599,221],time:'7:19 AM'},
-{n:8,day:1,st:'Hawkewood Rd, near 63',town:'Sandown',pole:'15 / 15, 18B / 15',work:'',ok:1,at:[2127,228],time:'by 9:33 AM',off:[-6,-20]},
-{n:9,day:1,st:'Summer St, near 12',town:'Hampstead',work:'',ok:1,at:[1742,516],time:'10:13 AM',off:[-16,-14]},
-{n:10,day:1,st:'West Rd',town:'Hampstead',work:'',ok:1,at:[1758,528],time:'by 10:32 AM',off:[16,15]},
-{n:11,day:1,st:'Island Pond Rd, near 42',town:'Derry',pole:'99-25',tel:'136 / 25',work:'',ok:1,at:[998,549],time:'10:59 AM'},
-{n:12,day:1,st:'Kendall Pond Rd, near 27',town:'Derry',pole:'31, 90H-2 / 20T',tel:'2',work:'',ok:1,at:[689,700],time:'5:10 PM'},
+{n:8,day:1,st:'Hawkewood Rd, near 63',town:'Sandown',pole:'15 / 15, 18B / 15',work:'Take down',ok:1,at:[2127,228],time:'by 9:33 AM',off:[-6,-20]},
+{n:9,day:1,st:'Summer St, near 12',town:'Hampstead',work:'Take down',ok:1,at:[1742,516],time:'10:13 AM',off:[-16,-14]},
+{n:10,day:1,st:'West Rd',town:'Hampstead',work:'Take down',ok:1,at:[1758,528],time:'by 10:32 AM',off:[16,15]},
+{n:11,day:1,st:'43 Island Pond Rd',town:'Derry',pole:'99-25',tel:'136 / 25',work:'Remove limb',ok:1,at:[1001,556],time:'10:59 AM'},
+{n:12,day:1,st:'Kendall Pond Rd, near 27',town:'Derry',pole:'31, 90H-2 / 20T',tel:'2',work:'Take down',ok:1,at:[689,700],time:'5:10 PM'},
 {n:13,day:1,st:'Rockingham Rd, near 101',town:'Derry',pole:'91 / 32',tel:'FP 51',work:'Take down',ok:1,at:[839,589],time:'5:57 PM'}];
 const DAYS=[['Monday, December 28',[200,330,1560,800]],['Tuesday, December 29',[20,60,2290,900]],['Wednesday, December 30',[100,60,1200,600]]];
 const TOWNS=[['Derry',930,700],['Londonderry',375,745],['Hampstead',1990,770],['Sandown',1800,120],['East Derry',1010,325]],REFS=[['I-93',572,650],['102',330,1000],['28',1120,868],['111',1560,885],['121',1590,250]];
@@ -92,7 +92,7 @@ const PICS=[[1,[['tree-and-wires-derry.jpg','Tree down and wires hanging, 2:30 P
 [3,[['horizon-dr-cleared.jpg','Finished: the road clear, 9:35 PM']]],
 [4,[['road-blocked.jpg','Tree across the road and on the wires'],['uprooted.jpg','Before the first cut, 8:06 AM'],['cutting-top.jpg','Working on the top, 8:13 AM'],['from-bucket.jpg','From the bucket, 8:36 AM'],['cut-up.jpg','Cut up and off the road, 9:13 AM'],['bucket-view','Video from the bucket, 8:36 AM']]],
 [8,[['truck-on-road.jpg','Truck in place, 9:33 AM'],['cones.jpg','Cones out, 9:36 AM'],['cones-and-line','Video of the line across the road, 9:33 AM']]],
-[11,[['derry-road','Video walking the road, 10:59 AM'],['broken-trunk','Video of a broken trunk hung up in the trees, 11:02 AM']]],
+[11,[['derry-road','Video walking the road, 10:59 AM'],['broken-trunk','Video of a broken trunk hung up in the trees, 11:02 AM'],['logo-behind-worker','Our logo added behind the crew, 10:59 AM video']]],
 [5,[['limb-over-wires.jpg','A big limb over the wires, 1:00 PM'],['over-the-road.jpg','Looking down at the road, 1:25 PM'],['truck-by-lines','Video of the truck and the lines, 12:35 PM'],['limb-over-wires','Video from the bucket, 1:01 PM'],['over-the-wires','Video over the road, 1:25 PM']]],
 [6,[['limb-by-lines.jpg','A broken limb by the lines, 4:07 PM'],['limb-by-lines','Video of the broken limb, 4:06 PM']]]];
 const $=i=>document.getElementById(i),done=JOBS.filter(j=>j.ok).length,wait=JOBS.length-done;

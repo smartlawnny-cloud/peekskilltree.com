@@ -22,6 +22,7 @@ td{padding:11px 8px;border-top:1px solid var(--line);vertical-align:top}tbody tr
 td a{color:var(--ink);font-weight:600;text-decoration:none}td a::after{content:"";position:absolute;inset:0}
 .pole,td .pole{position:relative;z-index:1;display:inline-block;color:#0b5c8a;font-weight:500;text-decoration:underline;text-underline-offset:3px;padding:3px 8px 3px 0}td .pole::after{content:none}
 .tagpic{display:block;width:100%;max-width:640px;border:1px solid var(--line)}
+.jn{font-size:15px;font-weight:500}
 td small{display:block;color:#a63c05;font-size:14px;font-weight:500}tr:hover td{background:#f5f8f5}
 .go{width:26px;color:var(--pin);font-size:24px;line-height:1}
 .n{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--pin);color:#fff;font-weight:600;font-size:14px}
@@ -68,19 +69,19 @@ j:"M2068 288L2041 288L2023 280L2026 276M1259 693L1301 708L1340 740L1366 728L1413
 // at = map position. off = where the pin's number sits, in pixels from the spot.
 // PICS: job number, then [file, caption]. A file with no .jpg is a video with a -video.jpg cover.
 const JOBS=[
-{n:1,day:0,st:'7 Brook St',town:'Derry',pole:'15',work:'Take down',at:[664,600],time:'by 2:29 PM'},
-{n:2,day:0,st:'93 Gulf Rd',town:'Derry',pole:'119-8',work:'Take down',at:[1471,767],time:'5:44 PM'},
-{n:3,day:0,st:'Horizon Dr',town:'Londonderry',pole:'32B-2, 6214376',work:'Take down',at:[436,889],time:'9:19 PM'},
-{n:4,day:1,st:'Lakeside Dr, near 3',town:'Sandown',pole:'-2 / 40T / 65T, 10 / 12',work:'Take down',at:[2061,288],time:'8:06 AM',off:[-15,17]},
-{n:5,day:1,st:'2 Woodhenge Cir',town:'Londonderry',pole:'64 1/12',tel:'105 1/2',work:'Take down',at:[395,284],time:'12:16 PM',off:[12,-16]},
-{n:6,day:1,st:'Bartley Hill Rd, near 17',town:'Londonderry',pole:'6',tel:'6',work:'Take down',at:[224,327],time:'4:05 PM',off:[-10,17]},
-{n:7,day:2,st:'Scobie Pond Rd, near 60',town:'Derry',pole:'10 / 13Y',work:'Remove limb',at:[599,221],time:'7:19 AM'},
-{n:8,day:1,st:'Hawkewood Rd, near 63',town:'Sandown',pole:'15 / 15, 18B / 15',work:'Take down',at:[2127,228],time:'by 9:33 AM',off:[-6,-20]},
+{n:1,job:'6210019',day:0,st:'7 Brook St',town:'Derry',pole:'15',work:'Take down',at:[664,600],time:'by 2:29 PM'},
+{n:2,job:'6212319',day:0,st:'93 Gulf Rd',town:'Derry',pole:'119-8',work:'Take down',at:[1471,767],time:'5:44 PM'},
+{n:3,job:'6214376',day:0,st:'Horizon Dr',town:'Londonderry',pole:'32B-2',work:'Take down',at:[436,889],time:'9:19 PM'},
+{n:4,job:'6215359',day:1,st:'42 Lakeside Dr',town:'Sandown',pole:'-2 / 40T / 65T, 10 / 12',work:'Take down',at:[2043,288],time:'8:06 AM',off:[-15,17]},
+{n:5,job:'6220991',day:1,st:'2 Woodhenge Cir',town:'Londonderry',pole:'64 1/12',tel:'105 1/2',work:'Take down',at:[395,284],time:'12:16 PM',off:[12,-16]},
+{n:6,job:'6223226',day:1,st:'14 Bartley Hill Rd',town:'Londonderry',pole:'6',tel:'6',work:'Take down',at:[211,333],time:'4:05 PM',off:[-10,17]},
+{n:7,job:'6221695',day:2,st:'60 Scobie Pond Rd',town:'Derry',pole:'10 / 13Y',work:'Remove limb',at:[599,221],time:'7:19 AM'},
+{n:8,job:'6220564',day:1,st:'67 Hawkewood Rd',town:'Sandown',pole:'15 / 15, 18B / 15',work:'Take down',at:[2129,228],time:'by 9:33 AM',off:[-6,-20]},
 {n:9,day:1,st:'Summer St, near 12',town:'Hampstead',work:'Take down',at:[1742,516],time:'10:13 AM',off:[-16,-14]},
 {n:10,day:1,st:'West Rd',town:'Hampstead',work:'Take down',at:[1758,528],time:'by 10:32 AM',off:[16,15]},
-{n:11,day:1,st:'43 Island Pond Rd',town:'Derry',pole:'99-25',tel:'136 / 25',work:'Remove limb',at:[1001,556],time:'10:59 AM'},
-{n:12,day:1,st:'Kendall Pond Rd, near 27',town:'Derry',pole:'31, 90H-2 / 20T',tel:'2',work:'Take down',at:[689,700],time:'5:10 PM'},
-{n:13,day:1,st:'Rockingham Rd, near 101',town:'Derry',pole:'91 / 32',tel:'FP 51',work:'Take down',at:[839,589],time:'5:57 PM'}];
+{n:11,job:'6217681',day:1,st:'43 Island Pond Rd',town:'Derry',pole:'99-25',tel:'136 / 25',work:'Remove limb',at:[1001,556],time:'10:59 AM'},
+{n:12,job:'6217883',day:1,st:'Kendall Pond Rd, near 27',town:'Derry',pole:'31, 90H-2 / 20T',tel:'2',work:'Take down',at:[689,700],time:'5:10 PM'},
+{n:13,job:'6221210',day:1,st:'101 Rockingham Rd',town:'Derry',pole:'91 / 32',tel:'FP 51',work:'Take down',at:[839,589],time:'5:57 PM'}];
 const DAYS=[['Monday, December 28',[200,330,1560,800]],['Tuesday, December 29',[20,60,2290,900]],['Wednesday, December 30',[100,60,1200,600]]];
 const TOWNS=[['Derry',930,700],['Londonderry',375,745],['Hampstead',1990,770],['Sandown',1800,120],['East Derry',1010,325]],REFS=[['I-93',572,650],['102',330,1000],['28',1120,868],['111',1560,885],['121',1590,250]];
 const LOG=[['Sunday, December 27','234.8 miles',[['4:21 PM','Left Peekskill, New York.'],['6:41 PM','Stop in Manchester, Connecticut. Back on the road at 7:22 PM.'],['9:47 PM','Arrived in Manchester, New Hampshire.']]],
@@ -100,11 +101,11 @@ const $=i=>document.getElementById(i),tag=t=>`<span class="tag">${t}</span>`,pin
 const media=j=>(PICS.find(g=>g[0]===j.n)||[0,[]])[1],isV=f=>!/jpg$/.test(f),count=(c,w)=>c?`${c} ${w}${c>1?'s':''}`:'';
 const has=j=>{const m=media(j),v=m.filter(x=>isV(x[0])).length;return [count(m.length-v,'photo'),count(v,'video'),'map'].filter(Boolean).join(', ').replace(/^m/,'M')};
 const ptxt=j=>`Eversource ${j.pole}`+(j.tel?`<br>Telephone ${j.tel}`:'');
-const poles=j=>(j.pole?POLES.includes(j.n)?`<a class="pole" href="#pole-${j.n}">${ptxt(j)}</a>`:ptxt(j):tag('Pole to confirm'))+(j.job?`<br>Job number ${j.job}`:'');
+const poles=j=>(j.pole?POLES.includes(j.n)?`<a class="pole" href="#pole-${j.n}">${ptxt(j)}</a>`:ptxt(j):tag('Pole to confirm'));
 const date=j=>`Dec ${28+j.day}`;
 const fig=([f,c])=>`<figure>${isV(f)?`<video controls muted playsinline preload="none" poster="${f}-video.jpg" src="${f}.mp4" aria-label="${c}"></video>`:`<a href="${f}"><img loading="lazy" src="${f}" alt="${c}"></a>`}<figcaption>${c}</figcaption></figure>`;
 $('count').textContent=JOBS.length;
-$('jobs').innerHTML=JOBS.map(j=>`<tr><td>${pin(j)}</td><td><a href="#job-${j.n}">${name(j)}</a></td><td>${poles(j)}</td><td>${j.work||tag('To confirm')}</td><td style="white-space:nowrap">${date(j)}</td><td><small>${has(j)}</small></td><td class="go" aria-hidden="true">›</td></tr>`).join('');
+$('jobs').innerHTML=JOBS.map(j=>`<tr><td>${pin(j)}</td><td><a href="#job-${j.n}">${name(j)}</a>${j.job?`<div class="jn">Job # ${j.job}</div>`:''}</td><td>${poles(j)}</td><td>${j.work||tag('To confirm')}</td><td style="white-space:nowrap">${date(j)}</td><td><small>${has(j)}</small></td><td class="go" aria-hidden="true">›</td></tr>`).join('');
 const v=j=>{const m=/(\d+):(\d+) (.)/.exec(j.time||'');return m?(m[1]%12+(m[3]=='P'?12:0))*60+ +m[2]:0};
 const mapBox=j=>{const w=760,h=460;return [Math.max(-90,Math.min(2150-w,j.at[0]-w/2)),j.at[1]-h/2,w,h]};
 const map=(d,label)=>`<svg class="map" data-m="${d}" role="img" aria-label="${label}"></svg>`;
@@ -114,7 +115,7 @@ maps:()=>['Maps by day',`<p class="sub">Times are when the bucket truck pulled i
 trip:()=>['Trip log',`<p class="sub">The drive up on Sunday, then each day's driving. 325 truck miles through Tuesday night.</p>${$('route').innerHTML}`+LOG.map(l=>`<details open><summary>${l[0]}, ${l[1]}</summary><div><div class="log">${l[2].map(r=>`<b>${r[0]}</b><span>${r[1]}</span>`).join('')}</div></div></details>`).join('')],
 photos:()=>['All photos and videos',PICS.map(g=>{const j=JOBS.find(j=>j.n===g[0]);return `<h3><a href="#job-${j.n}">${name(j)}</a><span>Job ${j.n}</span></h3><div class="ph">${g[1].map(fig).join('')}</div>`}).join('')],
 logo:()=>['Logo clip',`<p class="sub">Our logo added to a video from the road, December 29.</p><div class="one"><video controls muted playsinline loop preload="none" poster="logo-behind-worker-video.jpg" src="logo-behind-worker.mp4" aria-label="Second Nature logo added behind a worker walking the road"></video></div>`]};
-const job=j=>{const m=media(j),i=JOBS.indexOf(j),p=JOBS[i-1],x=JOBS[i+1];return [name(j),`<dl class="info"><div><dt>Job</dt><dd>${j.n}</dd></div><div><dt>Work completed</dt><dd>${j.work||tag('To confirm')}</dd></div><div><dt>Date</dt><dd>December ${28+j.day}, 2026</dd></div><div><dt>Truck on site</dt><dd>${j.time}</dd></div><div><dt>Pole number</dt><dd>${poles(j)}</dd></div></dl>${m.length?`<div class="ph">${m.map(fig).join('')}</div>`:''}<h3>Map</h3>${map('j'+j.n,`Map showing ${name(j)}`)}${credit}<div class="pn">${p?`<a href="#job-${p.n}">‹ Job ${p.n}</a>`:''}${x?`<a href="#job-${x.n}">Job ${x.n} ›</a>`:''}</div>`]};
+const job=j=>{const m=media(j),i=JOBS.indexOf(j),p=JOBS[i-1],x=JOBS[i+1];return [name(j),`<dl class="info"><div><dt>No.</dt><dd>${j.n}</dd></div>${j.job?`<div><dt>Job #</dt><dd>${j.job}</dd></div>`:''}<div><dt>Work completed</dt><dd>${j.work||tag('To confirm')}</dd></div><div><dt>Date</dt><dd>December ${28+j.day}, 2026</dd></div><div><dt>Truck on site</dt><dd>${j.time}</dd></div><div><dt>Pole number</dt><dd>${poles(j)}</dd></div></dl>${m.length?`<div class="ph">${m.map(fig).join('')}</div>`:''}<h3>Map</h3>${map('j'+j.n,`Map showing ${name(j)}`)}${credit}<div class="pn">${p?`<a href="#job-${p.n}">‹ Job ${p.n}</a>`:''}${x?`<a href="#job-${x.n}">Job ${x.n} ›</a>`:''}</div>`]};
 const pole=j=>[`Pole at ${name(j)}`,`<p class="sub"><b>${ptxt(j)}</b></p><a href="pole-${j.n}.jpg"><img class="tagpic" src="pole-${j.n}.jpg" alt="Pole tag at ${name(j)}"></a><div class="pn"><a href="#job-${j.n}">Job ${j.n}: photos and map ›</a></div>`];
 function draw(s){const m=s.dataset.m,one=m[0]=='j',id=+m.slice(1),J=one?JOBS.filter(j=>j.n==id):JOBS.filter(j=>j.day==id),[x,y,w,h]=one?mapBox(J[0]):DAYS[id][1],W=s.clientWidth;if(!W)return;const k=W/w,H=Math.round(h*k);s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';
 const X=a=>(a-x)*k,Y=b=>(b-y)*k,road=(c,col,sw)=>`<path d="${ROADS[c]}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`,big=W>600?1.25:1;

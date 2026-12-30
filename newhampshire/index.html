@@ -41,7 +41,7 @@ footer{margin-top:38px;background:#1a3522;padding:30px 0;color:#dfe9dc}footer a{
 <p class="sub">We took the bucket truck up to the Derry and Londonderry area for storm work. Here is the trip, day by day.</p></div></div>
 <div class="wrap">
 <p class="cap">Times come from the truck's GPS, our photos and store receipts. All Eastern.</p>
-<div class="stats"><div><b>Dec 27–29</b>three days</div><div><b>321</b>truck miles</div><div><b>Derry, NH</b>and towns around it</div></div>
+<div class="stats"><div><b>Dec 27–29</b>three days</div><div><b>325</b>truck miles</div><div><b>Derry, NH</b>and towns around it</div></div>
 <figure class="map"><svg viewBox="775 185 510 455" role="img" aria-label="Route of the bucket truck on December 27: Peekskill, New York, through Connecticut and Massachusetts to Manchester, New Hampshire">
 <polyline points="804,590 806,566 809,551 822,549 838,545 845,553 853,570 862,581 882,578 900,574 915,576 924,565 940,554 952,545 963,546 977,541 985,525 995,508 1012,498 1036,490 1055,478 1075,470 1084,460 1101,440 1111,426 1118,413 1140,405 1157,398 1165,379 1185,367 1200,358 1198,342 1208,328 1220,314 1240,303 1266,293 1265,275 1256,262 1240,240 1227,222" fill="none" stroke="#f0d9a8" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
 <g fill="#101512" stroke="#f0d9a8" stroke-width="4"><circle cx="804" cy="590" r="8"/><circle cx="1050" cy="481" r="8"/><circle cx="1227" cy="222" r="8"/></g>
@@ -61,18 +61,19 @@ const days=[
 {id:'d2',title:'Clearing the road',date:'Monday, December 28 · 46.6 truck miles',items:[
  {time:'8:12 AM',h:'Over to Derry',p:'Left Manchester and reached Derry at 8:30 AM.'},
  {time:'10:54 AM',h:'In Derry and Londonderry',p:'On the ground in the storm area.'},
- {time:'About 2:44 PM',h:'Tree off the road',p:'The crew was in Derry getting a tree off of the road.'},
+ {time:'About 2:44 PM',h:'Tree off the road',p:'The crew was in Derry getting a tree off of the road.',photos:[['tree-across-derry.jpg','The tree across the road, 2:35 PM']]},
  {time:'About 5:00 PM',h:'Supply stop in Derry',p:'Picked up supplies in town.'},
  {time:'5:25 to 8:34 PM',h:'Out on Derry roads after dark',p:'Three runs, 23.5 miles in all.'},
  {time:'8:52 PM',h:'On to Londonderry',p:'Pulled in at 9:19 PM after 8.3 miles.'},
  {time:'10:07 PM',h:'Back in Manchester',p:'Left Londonderry at 9:43 PM.'}]},
-{id:'d3',title:'Trees on the wires',date:'Tuesday, December 29 · 39.6 truck miles',items:[
+{id:'d3',title:'Trees on the wires',date:'Tuesday, December 29 · 43.8 truck miles',items:[
  {time:'6:11 AM',h:'Rolling before sunrise',p:'In Derry by 6:24 AM.'},
  {time:'8:04 AM',h:'Road blocked in Sandown',p:'A tree had come up by the roots and was lying across the road, leaning on the wires.',photos:[['uprooted.jpg','Before the first cut, 8:06 AM'],['cutting-top.jpg','Working on the top, 8:13 AM'],['from-bucket.jpg','The view from the bucket, 8:36 AM'],['cut-up.jpg','Cut up and off the road, 9:13 AM']],videos:[['bucket-view','Video from the bucket, 8:36 AM']]},
  {time:'9:33 AM',h:'Cones out, truck in place',p:'Still in Sandown, with a line down across the road.',photos:[['truck-on-road.jpg','9:33 AM'],['cones.jpg','9:36 AM']],videos:[['cones-and-line','Video of the line across the road, 9:33 AM']]},
  {time:'10:00 AM',h:'Sandown to Hampstead',p:'In Hampstead at 10:13 AM, then back across Derry by 10:59 AM.',videos:[['broken-trunk','Video of a broken trunk hung up in the trees, 11:02 AM']]},
  {time:'12:07 PM',h:'Derry to Londonderry',p:'There at 12:16 PM, then up in the bucket over the wires.',photos:[['limb-over-wires.jpg','A big limb over the wires, 1:00 PM'],['over-the-road.jpg','Looking down at the road, 1:25 PM']],videos:[['truck-by-lines','Video of the truck and the trees by the lines, 12:35 PM'],['limb-over-wires','Video from the bucket, 1:01 PM'],['over-the-wires','Video over the road, 1:25 PM']]},
  {time:'About 3:15 PM',h:'Supply stop in Derry',p:'Another run for supplies.'},
- {time:'3:50 to 5:37 PM',h:'Between Derry and Londonderry',p:'Four runs, 13.7 miles in all.',photos:[['limb-by-lines.jpg','A broken limb by the lines in Londonderry, 4:07 PM']],videos:[['limb-by-lines','Video of the broken limb, 4:06 PM']]}]}];
+ {time:'3:50 to 5:37 PM',h:'Between Derry and Londonderry',p:'Four runs, 13.7 miles in all.',photos:[['limb-by-lines.jpg','A broken limb by the lines in Londonderry, 4:07 PM']],videos:[['limb-by-lines','Video of the broken limb, 4:06 PM']]},
+ {time:'9:04 PM',h:'Back in Manchester',p:'Left Londonderry at 8:54 PM.'}]}];
 document.getElementById('days').innerHTML=days.map(d=>`<section id="${d.id}"><h2>${d.title}</h2><p class="date">${d.date}</p>${d.items.map(i=>`<article><time>${i.time}</time><h3>${i.h}</h3><p>${i.p}</p>${i.photos||i.videos?`<div class="photos">${(i.photos||[]).map(f=>`<figure class="${f[2]?'wide':''}"><img loading="lazy" src="${f[0]}" alt="${f[1]}"><figcaption>${f[1]}</figcaption></figure>`).join('')}${(i.videos||[]).map(v=>`<figure><video controls muted playsinline preload="none" poster="${v[0]}-video.jpg" src="${v[0]}.mp4" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join('')}</div>`:''}</article>`).join('')}</section>`).join('');
 }</script></body></html>

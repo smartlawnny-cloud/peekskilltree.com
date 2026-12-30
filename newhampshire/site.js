@@ -13,30 +13,29 @@ const JOBS=[
 {n:2,job:'6212319',day:0,st:'93 Gulf Rd',town:'Derry',pole:'119-8',work:'Take down',at:[1471,767],time:'5:44 PM'},
 {n:3,job:'6214376',day:0,st:'Horizon Dr',town:'Londonderry',pole:'32B-2',work:'Take down',at:[436,889],time:'9:19 PM'},
 {n:4,job:'6215359',day:1,st:'42 Lakeside Dr',town:'Sandown',pole:'-2 / 40T / 65T, 10 / 12',work:'Take down',at:[2043,288],time:'8:06 AM',off:[-15,17]},
-{n:5,job:'6220991',day:1,st:'2 Woodhenge Cir',town:'Londonderry',pole:'64 1/12',tel:'105 1/2',work:'Take down',at:[395,284],time:'12:16 PM',off:[12,-16]},
-{n:6,job:'6223226',day:1,st:'14 Bartley Hill Rd',town:'Londonderry',pole:'6',tel:'6',work:'Take down',at:[211,333],time:'4:05 PM',off:[-10,17]},
-{n:7,job:'6221695',day:2,st:'60 Scobie Pond Rd',town:'Derry',pole:'10 / 13Y',work:'Remove limb',at:[599,221],time:'7:19 AM'},
-{n:8,job:'6220564',day:1,st:'67 Hawkewood Rd',town:'Sandown',pole:'15 / 15, 18B / 15',work:'Take down',at:[2129,228],time:'by 9:33 AM',off:[-6,-20]},
-{n:9,day:1,st:'Summer St, near 12',town:'Hampstead',work:'Take down',at:[1742,516],time:'10:13 AM',off:[-16,-14]},
-{n:10,day:1,st:'West Rd',town:'Hampstead',work:'Take down',at:[1758,528],time:'by 10:32 AM',off:[16,15]},
-{n:11,job:'6217681',day:1,st:'43 Island Pond Rd',town:'Derry',pole:'99-25',tel:'136 / 25',work:'Remove limb',at:[1001,556],time:'10:59 AM'},
-{n:12,job:'6217883',day:1,st:'Kendall Pond Rd, near 27',town:'Derry',pole:'31, 90H-2 / 20T',tel:'2',work:'Take down',at:[689,700],time:'5:10 PM'},
-{n:13,job:'6221210',day:1,st:'101 Rockingham Rd',town:'Derry',pole:'91 / 32',tel:'FP 51',work:'Take down',at:[839,589],time:'5:57 PM'}];
+{n:5,tag:8,job:'6220564',day:1,st:'67 Hawkewood Rd',town:'Sandown',pole:'15 / 15, 18B / 15',work:'Take down',at:[2129,228],time:'by 9:33 AM',off:[-6,-20]},
+{n:6,tag:11,job:'6217681',day:1,st:'43 Island Pond Rd',town:'Derry',pole:'99-25',tel:'136 / 25',work:'Remove limb',at:[1001,556],time:'10:59 AM'},
+{n:7,tag:5,job:'6220991',day:1,st:'2 Woodhenge Cir',town:'Londonderry',pole:'64 1/12',tel:'105 1/2',work:'Take down',at:[395,284],time:'12:16 PM',off:[12,-16]},
+{n:8,tag:6,job:'6223226',day:1,st:'14 Bartley Hill Rd',town:'Londonderry',pole:'6',tel:'6',work:'Take down',at:[211,333],time:'4:05 PM',off:[-10,17]},
+{n:9,tag:12,job:'6217883',day:1,st:'Kendall Pond Rd, near 27',town:'Derry',pole:'31, 90H-2 / 20T',tel:'2',work:'Take down',at:[689,700],time:'5:10 PM'},
+{n:10,tag:13,job:'6221210',day:1,st:'101 Rockingham Rd',town:'Derry',pole:'91 / 32',tel:'FP 51',work:'Take down',at:[839,589],time:'5:57 PM'},
+{n:11,tag:7,job:'6221695',day:2,st:'60 Scobie Pond Rd',town:'Derry',pole:'10 / 13Y',work:'Remove limb',at:[599,221],time:'7:19 AM'}];
 const DAYS=[['Monday, December 28',[200,330,1560,800]],['Tuesday, December 29',[20,60,2290,900]],['Wednesday, December 30',[100,60,1200,600]]];
-const TOWNS=[['Derry',930,700],['Londonderry',375,745],['Hampstead',1990,770],['Sandown',1800,120],['East Derry',1010,325]],REFS=[['I-93',572,650],['102',330,1000],['28',1120,868],['111',1560,885],['121',1590,250]];
+const TOWNS=[['Derry',930,700],['Londonderry',375,745],['Sandown',1800,120],['East Derry',1010,325]],REFS=[['I-93',572,650],['102',330,1000],['28',1120,868],['111',1560,885],['121',1590,250]];
 const LOG=[['Sunday, December 27','234.8 miles',[['4:21 PM','Left Peekskill, New York.'],['6:41 PM','Stop in Manchester, Connecticut. Back on the road at 7:22 PM.'],['9:47 PM','Arrived in Manchester, New Hampshire.']]],
 ['Monday, December 28','46.6 miles',[['8:12 AM','Left Manchester, in Derry by 8:30 AM.'],['About 2:44 PM','Getting a tree off the road in Derry.'],['5:25 to 8:34 PM','Three runs on Derry roads, 23.5 miles.'],['8:52 PM','On to Londonderry, there at 9:19 PM.'],['10:07 PM','Back in Manchester.']]],
-['Tuesday, December 29','43.8 miles',[['6:11 AM','Left Manchester, in Derry by 6:24 AM.'],['8:06 AM','Sandown. A tree had come up by the roots and was across the road, leaning on the wires.'],['10:13 AM','Hampstead.'],['10:59 AM','Back across Derry.'],['12:16 PM','Londonderry, up in the bucket over the wires.'],['3:50 to 5:37 PM','Four runs between Derry and Londonderry, 13.7 miles.'],['9:04 PM','Back in Manchester.']]]];
-const PICS=[[1,[['tree-and-wires-derry.jpg','Tree down and wires hanging, 2:30 PM'],['tree-across-derry.jpg','The tree across the road, 2:35 PM'],['brook-st-cut-up.jpg','Finished: cut up and off the road, 3:45 PM'],['brook-st-cleared.jpg','Finished: the road clear, 3:46 PM']]],
+['Tuesday, December 29','43.8 miles',[['6:11 AM','Left Manchester, in Derry by 6:24 AM.'],['8:06 AM','Sandown. A tree had come up by the roots and was across the road, leaning on the wires.'],['10:59 AM','Back across Derry.'],['12:16 PM','Londonderry, up in the bucket over the wires.'],['3:50 to 5:37 PM','Four runs between Derry and Londonderry, 13.7 miles.'],['9:04 PM','Back in Manchester.']]]];
+const PICS=[
+[1,[['tree-and-wires-derry.jpg','Tree down and wires hanging, 2:30 PM'],['tree-across-derry.jpg','The tree across the road, 2:35 PM'],['brook-st-cut-up.jpg','Finished: cut up and off the road, 3:45 PM'],['brook-st-cleared.jpg','Finished: the road clear, 3:46 PM']]],
 [3,[['horizon-dr-cleared.jpg','Finished: the road clear, 9:35 PM']]],
 [4,[['road-blocked.jpg','Tree across the road and on the wires'],['uprooted.jpg','Before the first cut, 8:06 AM'],['cutting-top.jpg','Working on the top, 8:13 AM'],['from-bucket.jpg','From the bucket, 8:36 AM'],['cut-up.jpg','Cut up and off the road, 9:13 AM'],['bucket-view','Video from the bucket, 8:36 AM']]],
-[8,[['truck-on-road.jpg','Truck in place, 9:33 AM'],['cones.jpg','Cones out, 9:36 AM'],['cones-and-line','Video of the line across the road, 9:33 AM']]],
-[11,[['derry-road','Video walking the road, 10:59 AM'],['broken-trunk','Video of a broken trunk hung up in the trees, 11:02 AM']]],
-[5,[['limb-over-wires.jpg','A big limb over the wires, 1:00 PM'],['over-the-road.jpg','Looking down at the road, 1:25 PM'],['truck-by-lines','Video of the truck and the lines, 12:35 PM'],['limb-over-wires','Video from the bucket, 1:01 PM'],['over-the-wires','Video over the road, 1:25 PM']]],
-[6,[['limb-by-lines.jpg','A broken limb by the lines, 4:07 PM'],['limb-by-lines','Video of the broken limb, 4:06 PM']]],
-[7,[['scobie-before.jpg','The broken limb in the tree, 7:21 AM'],['scobie-from-bucket.jpg','From the bucket, 7:28 AM'],['scobie-limb-down.jpg','Finished: the limb cut and on the ground, 7:45 AM']]]];
-// POLES: jobs with a photo of the pole tag, pole-N.jpg.
-const POLES=[1,3,4,5,6,7,8,11,12,13];
+[5,[['truck-on-road.jpg','Truck in place, 9:33 AM'],['cones.jpg','Cones out, 9:36 AM'],['cones-and-line','Video of the line across the road, 9:33 AM']]],
+[6,[['derry-road','Video walking the road, 10:59 AM'],['broken-trunk','Video of a broken trunk hung up in the trees, 11:02 AM']]],
+[7,[['limb-over-wires.jpg','A big limb over the wires, 1:00 PM'],['over-the-road.jpg','Looking down at the road, 1:25 PM'],['truck-by-lines','Video of the truck and the lines, 12:35 PM'],['limb-over-wires','Video from the bucket, 1:01 PM'],['over-the-wires','Video over the road, 1:25 PM']]],
+[8,[['limb-by-lines.jpg','A broken limb by the lines, 4:07 PM'],['limb-by-lines','Video of the broken limb, 4:06 PM']]],
+[11,[['scobie-before.jpg','The broken limb in the tree, 7:21 AM'],['scobie-from-bucket.jpg','From the bucket, 7:28 AM'],['scobie-limb-down.jpg','Finished: the limb cut and on the ground, 7:45 AM']]]];
+// POLES: jobs with a photo of the pole tag (pole-TAG.jpg; tag is only written when it differs from n).
+const POLES=[1,3,4,5,6,7,8,9,10,11];
 const $=i=>document.getElementById(i),pin=j=>`<span class="n">${j.n}</span>`,name=j=>`${j.st}, ${j.town}`;
 const media=j=>(PICS.find(g=>g[0]===j.n)||[0,[]])[1],isV=f=>!/jpg$/.test(f),count=(c,w)=>c?`${c} ${w}${c>1?'s':''}`:'';
 const ptxt=j=>j.pole+(j.tel?`<br>Telephone tag ${j.tel}`:'');
@@ -63,7 +62,7 @@ $('jobs').insertAdjacentHTML('beforeend',JOBS.map(j=>{const nb=t=>t.split(', ').
 return `<tbody data-n="${j.n}"><tr><td>#${j.n}</td><td>Street: <b><a href="#job-${j.n}">${j.st.replace(/, (near .+)/,' ($1)')}</a></b></td><td>Eversource</td><td>Tel</td><td>${box(j,'Take down')}</td><td><b>12/${28+j.day}/26</b></td></tr><tr><td></td><td>Town: <b>${j.town}</b></td><td>${j.job?`<b>${j.job}</b>`:''}</td><td>${pl(P[0])}</td><td>${box(j,'Trimming')}</td><td></td></tr><tr><td></td><td></td><td></td><td>${pl(P[1])}</td><td>${box(j,'Remove limb')}</td><td></td></tr></tbody>`}).join(''));
 $('jobs').addEventListener('click',e=>{const b=e.target.closest('tbody'),c=e.target.closest('td');if(!b||e.target.closest('a')||String(getSelection()))return;const n=+b.dataset.n;location.hash=((c.cellIndex==2||c.cellIndex==3)&&POLES.includes(n)?'pole-':'job-')+n});
 const job=j=>{const m=media(j),i=JOBS.indexOf(j),p=JOBS[i-1],x=JOBS[i+1];return [name(j),`<dl><div><dt>No.</dt><dd>${j.n}</dd></div>${j.job?`<div><dt>Eversource job #</dt><dd>${j.job}</dd></div>`:''}<div><dt>Work completed</dt><dd>${j.work}</dd></div><div><dt>Date</dt><dd>December ${28+j.day}, 2026</dd></div><div><dt>Truck on site</dt><dd>${j.time}</dd></div>${j.pole?`<div><dt>Pole number</dt><dd>${POLES.includes(j.n)?`<a href="#pole-${j.n}">${ptxt(j)}</a>`:ptxt(j)}</dd></div>`:''}</dl>${m.length?`<div class="ph">${m.map(fig).join('')}</div>`:''}<h3>Map</h3>${map('j'+j.n,`Map showing ${name(j)}`)}${credit}<div class="pn">${p?`<a href="#job-${p.n}">‹ Job ${p.n}</a>`:''}${x?`<a href="#job-${x.n}">Job ${x.n} ›</a>`:''}</div>`]};
-const pole=j=>[`Pole at ${name(j)}`,`<p class="sub"><b>Pole ${ptxt(j)}</b></p><a href="pole-${j.n}.jpg"><img class="tagpic" src="pole-${j.n}.jpg" alt="Pole tag at ${name(j)}"></a><div class="pn"><a href="#job-${j.n}">Job ${j.n}: photos and map ›</a></div>`];
+const pole=j=>[`Pole at ${name(j)}`,`<p class="sub"><b>Pole ${ptxt(j)}</b></p><a href="pole-${j.tag||j.n}.jpg"><img class="tagpic" src="pole-${j.tag||j.n}.jpg" alt="Pole tag at ${name(j)}"></a><div class="pn"><a href="#job-${j.n}">Job ${j.n}: photos and map ›</a></div>`];
 const old={maps:'maps/',trip:'maps/#trip',photos:'photos/',logo:'photos/#logo'},T=document.title;let y0=0,was='';
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function go(){const h=location.hash.slice(1);if(old[h])return location.replace(old[h]);const f=k=>JOBS.find(j=>k+j.n===h),j=f('job-'),k=f('pole-'),r=j?job(j):k&&POLES.includes(k.n)?pole(k):null;ro.disconnect();

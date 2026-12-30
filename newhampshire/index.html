@@ -32,7 +32,7 @@ time{display:inline-block;background:#2a3521;color:#efe0ac;border-radius:8px;pad
 h3{color:var(--ink);font-size:18px;margin:9px 0 4px}
 .src{font-size:13px;color:#93a091;margin-top:8px}
 .photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.photos img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}.photos .wide{grid-column:1/-1}.photos .wide img{aspect-ratio:4/3}.photos figcaption{font-size:13px;color:#a8b3a6;margin-top:5px}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:12px}.photos video{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:#0b0f0c}.photos .wide{grid-column:1/-1}.photos .wide img{aspect-ratio:4/3}.photos figcaption{font-size:13px;color:#a8b3a6;margin-top:5px}
 footer{margin-top:38px;background:#1a3522;padding:30px 0;color:#dfe9dc}footer a{color:#fff}
 </style></head><body>
 <div class="hero"><img src="road-blocked.jpg" alt="A tree pulled up by the roots, lying across a wet road and leaning on the wires"><div>
@@ -52,7 +52,7 @@ footer{margin-top:38px;background:#1a3522;padding:30px 0;color:#dfe9dc}footer a{
 <main id="days"></main></div>
 <footer><div class="wrap"><strong><a href="https://peekskilltree.com/">Second Nature Tree Service</a></strong><br>Peekskill, NY · <a href="tel:+19143915233">(914) 391-5233</a></div></footer>
 <script>{
-// photos: [file, caption, wide]. videos can be added the same way later.
+// photos: [file, caption, wide]. videos: [name, caption] for name.mp4 with cover name-video.jpg.
 const days=[
 {id:'d1',title:'Heading north',date:'Sunday, December 27 · 234.8 truck miles',items:[
  {time:'4:21 PM',h:'Left Peekskill',p:'The bucket truck headed north and picked up I-84 near Fishkill.'},
@@ -68,11 +68,11 @@ const days=[
  {time:'10:07 PM',h:'Back in Manchester',p:'Left Londonderry at 9:43 PM.'}]},
 {id:'d3',title:'Trees on the wires',date:'Tuesday, December 29 · 39.6 truck miles',items:[
  {time:'6:11 AM',h:'Rolling before sunrise',p:'In Derry by 6:24 AM.'},
- {time:'8:04 AM',h:'Road blocked in Sandown',p:'A tree had come up by the roots and was lying across the road, leaning on the wires.',photos:[['uprooted.jpg','Before the first cut, 8:06 AM'],['cutting-top.jpg','Working on the top, 8:13 AM'],['from-bucket.jpg','The view from the bucket, 8:36 AM'],['cut-up.jpg','Cut up and off the road, 9:13 AM']]},
- {time:'9:33 AM',h:'Cones out, truck in place',p:'Still in Sandown, with a line down across the road.',photos:[['truck-on-road.jpg','9:33 AM'],['cones.jpg','9:36 AM']]},
- {time:'10:00 AM',h:'Sandown to Hampstead',p:'In Hampstead at 10:13 AM, then back across Derry by 10:59 AM.'},
- {time:'12:07 PM',h:'Derry to Londonderry',p:'There at 12:16 PM, then up in the bucket over the wires.',photos:[['limb-over-wires.jpg','A big limb over the wires, 1:00 PM'],['over-the-road.jpg','Looking down at the road, 1:25 PM']]},
+ {time:'8:04 AM',h:'Road blocked in Sandown',p:'A tree had come up by the roots and was lying across the road, leaning on the wires.',photos:[['uprooted.jpg','Before the first cut, 8:06 AM'],['cutting-top.jpg','Working on the top, 8:13 AM'],['from-bucket.jpg','The view from the bucket, 8:36 AM'],['cut-up.jpg','Cut up and off the road, 9:13 AM']],videos:[['bucket-view','Video from the bucket, 8:36 AM']]},
+ {time:'9:33 AM',h:'Cones out, truck in place',p:'Still in Sandown, with a line down across the road.',photos:[['truck-on-road.jpg','9:33 AM'],['cones.jpg','9:36 AM']],videos:[['cones-and-line','Video of the line across the road, 9:33 AM']]},
+ {time:'10:00 AM',h:'Sandown to Hampstead',p:'In Hampstead at 10:13 AM, then back across Derry by 10:59 AM.',videos:[['broken-trunk','Video of a broken trunk hung up in the trees, 11:02 AM']]},
+ {time:'12:07 PM',h:'Derry to Londonderry',p:'There at 12:16 PM, then up in the bucket over the wires.',photos:[['limb-over-wires.jpg','A big limb over the wires, 1:00 PM'],['over-the-road.jpg','Looking down at the road, 1:25 PM']],videos:[['truck-by-lines','Video of the truck and the trees by the lines, 12:35 PM'],['limb-over-wires','Video from the bucket, 1:01 PM'],['over-the-wires','Video over the road, 1:25 PM']]},
  {time:'About 3:15 PM',h:'Supply stop in Derry',p:'Another run for supplies.'},
- {time:'3:50 to 5:37 PM',h:'Between Derry and Londonderry',p:'Four runs, 13.7 miles in all.',photos:[['limb-by-lines.jpg','A broken limb by the lines in Londonderry, 4:07 PM',1]]}]}];
-document.getElementById('days').innerHTML=days.map(d=>`<section id="${d.id}"><h2>${d.title}</h2><p class="date">${d.date}</p>${d.items.map(i=>`<article><time>${i.time}</time><h3>${i.h}</h3><p>${i.p}</p>${i.photos?`<div class="photos">${i.photos.map(f=>`<figure class="${f[2]?'wide':''}"><img loading="lazy" src="${f[0]}" alt="${f[1]}"><figcaption>${f[1]}</figcaption></figure>`).join('')}</div>`:''}</article>`).join('')}</section>`).join('');
+ {time:'3:50 to 5:37 PM',h:'Between Derry and Londonderry',p:'Four runs, 13.7 miles in all.',photos:[['limb-by-lines.jpg','A broken limb by the lines in Londonderry, 4:07 PM']],videos:[['limb-by-lines','Video of the broken limb, 4:06 PM']]}]}];
+document.getElementById('days').innerHTML=days.map(d=>`<section id="${d.id}"><h2>${d.title}</h2><p class="date">${d.date}</p>${d.items.map(i=>`<article><time>${i.time}</time><h3>${i.h}</h3><p>${i.p}</p>${i.photos||i.videos?`<div class="photos">${(i.photos||[]).map(f=>`<figure class="${f[2]?'wide':''}"><img loading="lazy" src="${f[0]}" alt="${f[1]}"><figcaption>${f[1]}</figcaption></figure>`).join('')}${(i.videos||[]).map(v=>`<figure><video controls muted playsinline preload="none" poster="${v[0]}-video.jpg" src="${v[0]}.mp4" aria-label="${v[1]}"></video><figcaption>${v[1]}</figcaption></figure>`).join('')}</div>`:''}</article>`).join('')}</section>`).join('');
 }</script></body></html>

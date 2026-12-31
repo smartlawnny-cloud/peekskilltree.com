@@ -1,0 +1,61 @@
+.wh{width:100%;max-width:34rem;border-collapse:collapse;margin:1rem 0;font-size:1.05rem}
+.wh th,.wh td{padding:.7rem .4rem;border-bottom:1px solid #ccc;text-align:left;vertical-align:top}
+.wh th:last-child,.wh td:last-child{text-align:right;white-space:nowrap}
+.wh tfoot td{font-weight:600;font-size:1.2rem;border-bottom:0;border-top:2px solid currentColor}
+.bo{list-style:none;padding:0;max-width:34rem;margin:1rem 0}
+.bo li{padding:.7rem 0;border-bottom:1px solid #ccc}
+.bo b{display:block;font-weight:600}
+.bo.k li{font-size:1.05rem}
+.wh+h2{margin-top:3rem}
+.bt{max-width:34rem}
+.calc{max-width:34rem;margin:2.2rem 0 2.6rem;padding:18px 16px 20px;background:#f3f6f3;border-radius:8px;scroll-margin-top:12px}
+.calc h3{margin:0 0 4px;font-size:26px}
+.calc .sub{margin-bottom:16px}
+.f{padding:10px 0 4px}
+.fr{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.f label{font-weight:600}
+.box{display:flex;align-items:center;flex:none;width:8.6rem;height:46px;padding:0 12px;background:#fff;border:1px solid #8a978e;border-radius:6px;font-size:18px}
+.box:focus-within{outline:3px solid var(--pin);outline-offset:-1px}
+.box input{flex:1;width:100%;border:0;outline:0;background:none;color:inherit;font:600 18px Barlow,sans-serif;text-align:right;font-variant-numeric:tabular-nums}
+.f input[type=range]{display:block;width:100%;height:48px;margin:0;-webkit-appearance:none;appearance:none;background:none;cursor:pointer;touch-action:pan-y}
+.f input::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#b9c6bd}
+.f input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-11px;border-radius:50%;border:0;background:var(--green)}
+.f input::-moz-range-track{height:8px;border-radius:4px;background:#b9c6bd}
+.f input::-moz-range-thumb{width:30px;height:30px;border:0;border-radius:50%;background:var(--green)}
+.f input[type=range]:focus-visible{outline:3px solid var(--pin);outline-offset:-4px;border-radius:8px}
+.res{margin:14px 0 18px;padding:4px 16px;background:var(--green);color:#fff;border-radius:8px;display:block}
+.res div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid #41654f}
+.res div:last-child{border:0}
+.res dt{color:#d5e5da;font-size:16px}
+.res dd{font-size:20px;text-align:right;font-variant-numeric:tabular-nums}
+.res small{display:block;font-weight:400;font-size:14px;color:#d5e5da}
+.res .big dt{color:#fff;font-weight:600;font-size:17px}
+.res .big dd{font-size:32px;line-height:1.1}
+.why{margin:-4px 0 18px;padding:12px 14px;background:#fff;border-left:5px solid var(--pin);font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns button{min-height:48px;padding:0 18px;border-radius:6px;border:1px solid var(--green);background:var(--green);color:#fff;font:600 17px Barlow,sans-serif;cursor:pointer}
+.btns button+button{background:#fff;color:var(--green)}
+.btns button:focus-visible{outline:3px solid var(--pin);outline-offset:2px}
+.calc .msg{min-height:1.4em;margin-top:10px;font-weight:600}
+.calc .lk{width:100%;height:46px;margin-top:6px;padding:0 10px;font:16px Barlow,sans-serif;border:1px solid #8a978e;border-radius:6px}
+.terms{max-width:38rem;margin-top:2.8rem}
+.terms ol{padding-left:1.5rem;margin:1rem 0}
+.terms li{padding:.6rem 0 .6rem .3rem;border-bottom:1px solid #ccc}
+.terms li b{display:block;font-weight:600}
+.terms li::marker{font-weight:600}
+.terms li p+p{margin-top:.5rem}
+.terms ul{padding-left:1.5rem;margin:1rem 0}
+.pr{display:inline-block;padding:0 7px;margin-right:4px;border:1px solid var(--link);border-radius:4px;color:var(--link);font:600 14px/1.5 Barlow,sans-serif}
+.bl{display:inline-block;width:11rem;max-width:100%;height:1.3em;border-bottom:1px solid #17231b;vertical-align:bottom}
+.sg{display:grid;grid-template-columns:1fr;gap:14px;margin:1.4rem 0}
+.sg .bl{width:min(16rem,60%)}
+@media print{
+@page{margin:16mm}
+body{font-size:11pt}
+header,footer,main>*:not(.terms),.terms .btns{display:none!important}
+main.w{padding:0;max-width:none}
+.terms{max-width:none;margin:0}
+.terms li{padding:5px 0 5px 4px;break-inside:avoid}
+.terms h3{break-after:avoid}
+.pr{border-color:#000;color:#000}
+}

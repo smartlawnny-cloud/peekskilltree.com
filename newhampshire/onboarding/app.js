@@ -138,8 +138,9 @@ $('havey').onclick = () => { if (!have || !$('havec').checked) return; const id 
 // The certificates still to come. Each one drops out once its PDF is here.
 const SOON = [['extra1', 'general liability'], ['extra2', 'auto']], BACK = Date.parse('2027-01-05T05:00:00Z');
 function soon(more) {
-  const w = SOON.filter(x => !more.some(m => m.kind === x[0])).map(x => x[1]), two = w.length > 1; show('soon', w.length);
-  $('soon').textContent = w.length ? 'Still to come: my ' + w.join(' and ') + ' insurance certificate' + (two ? 's' : '') + '. ' + (Date.now() < BACK ? 'It looks like ' + (two ? 'both of my agents' : 'my agent') + ' will be back Monday, January 4. I’ll add ' + (two ? 'them' : 'it') + ' here then.' : 'I’ll add ' + (two ? 'them' : 'it') + ' here as soon as I have ' + (two ? 'them.' : 'it.')) : '';
+  const w = SOON.filter(x => !more.some(m => m.kind === x[0])).map(x => x[1]), two = w.length > 1, it = two ? 'them' : 'it';
+  const news = two ? 'My liability agent is back Monday, January 4, and I’m working with my auto agent on that one now. ' : w[0] === 'auto' ? 'I’m working with my agent on it now. ' : 'My agent is back Monday, January 4. ';
+  show('soon', w.length); $('soon').textContent = w.length ? 'Still to come: my ' + w.join(' and ') + ' insurance certificate' + (two ? 's' : '') + '. ' + (Date.now() < BACK ? news : '') + 'I’ll add ' + it + ' here once I have ' + it + '.' : '';
 }
 const title = i => [i.sender, i.name, 'signed'].filter(Boolean).join(' - ') + '.pdf';
 function hand(bytes, name) { const u = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 120000); }

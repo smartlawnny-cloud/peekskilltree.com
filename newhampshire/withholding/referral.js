@@ -1,6 +1,6 @@
 (function(){
 /* The referral share only. Nothing here touches the truck payments. */
-var FROM=10,MAX={to:FROM,over:30,amt:1e7},v={to:FROM,over:0,amt:0};
+var FROM=10,MAX={to:FROM,over:30,amt:1e7},v={to:FROM,over:0,amt:0},last;
 function $(i){return document.getElementById(i)}
 function clean(k,t){var n=parseFloat(String(t).replace(/[^0-9.]/g,''));if(!isFinite(n))n=0;n=Math.min(MAX[k],n);return k==='to'?Math.round(n*10)/10:Math.round(n)}
 function num(n){return n.toLocaleString('en-US')}
@@ -17,6 +17,7 @@ function show(skip){
  if(skip!=='over')$('over').value=v.over;
  if(skip!=='amt')$('amt').value=v.amt?num(v.amt):'';
  $('to-r').value=v.to;$('over-r').value=v.over;
+ var sig=JSON.stringify([y,!!v.amt]);if(sig===last)return;last=sig; /* leave the table alone when nothing changed, so a tap on a button is not lost */
  $('rows').textContent='';
  y.forEach(function(a,n){var e=document.createElement('tr');[a[0]+(n===v.over?' and after':''),num(a[1])+'%',v.amt?'$'+num(a[2]):'\u2013'].forEach(function(x){var c=document.createElement('td');c.textContent=x;e.appendChild(c)});$('rows').appendChild(e)});
  $('yrs').hidden=!y.length;

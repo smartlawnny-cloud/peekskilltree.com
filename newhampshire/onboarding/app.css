@@ -3,8 +3,7 @@
 @font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(barlow-400.woff2) format('woff2')}
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(barlow-600.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(barlow-condensed-700.woff2) format('woff2')}
-nav ul{grid-template-columns:repeat(6,auto)}nav{position:static}
-@media(max-width:480px){nav a{font-size:clamp(11px,3.25vw,16px)}}
+nav{position:static}
 body{-webkit-text-size-adjust:100%}#app{padding-bottom:60px;min-height:62vh}
 .hide{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);border:0;padding:0;margin:0;opacity:0}
 #app h3,#again h3{margin:0 0 6px;font-size:25px}#app .sub,#again .sub{margin:0 0 14px}
@@ -20,7 +19,7 @@ body{-webkit-text-size-adjust:100%}#app{padding-bottom:60px;min-height:62vh}
 button:focus-visible,summary:focus-visible{outline:3px solid var(--pin)!important;outline-offset:2px}button:disabled{opacity:.55;cursor:default}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 0}.top #out{min-height:40px;padding:8px 14px}
 .note{background:#eef4ef;border-left:4px solid var(--green);padding:12px 14px;margin-bottom:16px;font-weight:600}.note.err{background:#fff1ef;border-color:#b3261e}
-.pick{border:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}#app .pick label{margin:0;position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0;cursor:pointer}.pick span{display:grid;place-items:center;min-height:54px;border:1.5px solid #7d8a82;border-radius:7px;padding:6px;text-align:center}
+.pick{border:0;padding:0;display:grid;gap:12px;margin:0 0 6px}#app .pick label{margin:0;position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0;cursor:pointer}.pick span{display:block;border:2px solid #7d8a82;border-radius:10px;padding:14px 16px}.pick b,.pick i,.pick small{display:block;font-style:normal}.pick b{font:700 25px/1.1 'Barlow Condensed',Barlow,sans-serif}.pick i{margin-top:3px}.pick small{font-size:15px}.pick input:checked+span small{color:#d5e5da}
 .pick input:checked+span{background:var(--green);border-color:var(--green);color:#fff}.pick input:focus-visible+span{outline:3px solid var(--pin);outline-offset:2px}
 .tag{display:inline-block;background:#fdebd9;color:#7a3300;font-weight:600;font-size:14px;border-radius:4px;padding:3px 9px;margin-bottom:10px}.tag.ok{background:#dcefe2;color:#12402a}
 .parts{padding-left:22px;margin:0 0 6px}.parts li{padding:3px 0}.parts small,.get small{color:var(--soft);font-size:14px;display:block}
@@ -42,3 +41,4 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--pin)!importan
 .foot{font-size:15px;color:var(--soft);margin-top:12px}
 #allb{width:100%;min-height:54px;font-size:18px}#all .sub{text-align:center;margin:6px 0 14px!important}
 .acts{display:flex;gap:8px;flex:none}@media(max-width:480px){#plist .get{flex-wrap:wrap}#plist .get>div:first-child{flex:1 1 100%}}
+#lockf:not(:has(input[name=role]:checked)) #step2{display:none}#lockb{width:100%}

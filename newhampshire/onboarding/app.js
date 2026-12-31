@@ -135,10 +135,16 @@ function took(id, name) { if (!have || have.id !== id) return; if (name) have.le
 $('haveb').onclick = () => { show('havebox', 1); show('haveb', 0); $('havec').focus(); };
 $('haven').onclick = offer; $('havec').onchange = () => { $('havey').disabled = !$('havec').checked; };
 $('havey').onclick = () => { if (!have || !$('havec').checked) return; const id = have.id; busy($('havey'), 'Taking them off…', async () => { try { await api('confirm', { id }); have = null; try { localStorage.removeItem(GOT); } catch (e) {} await goGet(); note('Thank you. The signed forms are off this page.'); } catch (e) { $('havem').textContent = e.message; } }); };
+// The certificates still to come. Each one drops out once its PDF is here.
+const SOON = [['extra1', 'general liability'], ['extra2', 'auto']], BACK = Date.parse('2027-01-05T05:00:00Z');
+function soon(more) {
+  const w = SOON.filter(x => !more.some(m => m.kind === x[0])).map(x => x[1]), two = w.length > 1; show('soon', w.length);
+  $('soon').textContent = w.length ? 'Still to come: my ' + w.join(' and ') + ' insurance certificate' + (two ? 's' : '') + '. ' + (Date.now() < BACK ? 'It looks like ' + (two ? 'both of my agents' : 'my agent') + ' will be back Monday, January 4. I’ll add ' + (two ? 'them' : 'it') + ' here then.' : 'I’ll add ' + (two ? 'them' : 'it') + ' here as soon as I have ' + (two ? 'them.' : 'it.')) : '';
+}
 const title = i => [i.sender, i.name, 'signed'].filter(Boolean).join(' - ') + '.pdf';
 function hand(bytes, name) { const u = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 120000); }
 async function goGet() {
-  home = await api('home'); const s = home.signed, off = home.gone, more = home.extras || [], why = !off ? '' : off.what === 'confirmed' ? 'The signed forms came off this page ' + when(off.at) + ', once you confirmed you have them.' : 'The signed forms came off this page because the 7 days are up. If you still need them, ask to have them signed again.'; have = null; $('glist').textContent = ''; show('all', s || more.length);
+  home = await api('home'); const s = home.signed, off = home.gone, more = home.extras || [], why = !off ? '' : off.what === 'confirmed' ? 'The signed forms came off this page ' + when(off.at) + ', once you confirmed you have them.' : 'The signed forms came off this page because the 7 days are up. If you still need them, ask to have them signed again.'; have = null; soon(more); $('glist').textContent = ''; show('all', s || more.length);
   if (!s && !more.length) { offer(); $('gname').textContent = off ? 'Forms are off this page' : 'Not signed yet'; $('gsub').textContent = why || 'The signed forms will be here once they’re ready.'; return view('get'); }
   picked = s ? await fetchFile(s, key, 'signed') : null; const papers = []; for (const m of more) { const f = await fetchFile(m, key, m.kind), own = f.info.own; papers.push({ name: f.info.name, sender: f.info.sender, own: own ? f.pdf.slice(0, own) : f.pdf, flat: own ? f.pdf.slice(own) : f.pdf }); }
   const i = picked && picked.info, parts = i ? i.parts : [], from = i ? i.sender : papers[0].sender, n = parts.length, k = papers.length, count = (x, w) => x + ' ' + w + (x === 1 ? '' : 's');

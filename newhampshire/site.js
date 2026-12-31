@@ -29,17 +29,20 @@ const LOG=[['Sunday, December 27','234.8 miles',[['4:21 PM','Left Peekskill, New
 ['Monday, December 28','46.6 miles',[['8:12 AM','Left Manchester, in Derry by 8:30 AM.'],['About 2:44 PM','Getting a tree off the road in Derry.'],['5:25 to 8:34 PM','Three runs on Derry roads, 23.5 miles.'],['8:52 PM','On to Londonderry, there at 9:19 PM.'],['10:07 PM','Back in Manchester.']]],
 ['Tuesday, December 29','43.8 miles',[['6:11 AM','Left Manchester, in Derry by 6:24 AM.'],['8:06 AM','Sandown. A tree had come up by the roots and was across the road, leaning on the wires.'],['10:59 AM','Back across Derry.'],['12:16 PM','Londonderry, up in the bucket over the wires.'],['3:50 to 5:37 PM','Four runs between Derry and Londonderry, 13.7 miles.'],['9:04 PM','Back in Manchester.']]]];
 const PICS=[
-[1,[['tree-and-wires-derry.jpg','Tree down and wires hanging, 2:30 PM'],['tree-across-derry.jpg','The tree across the road, 2:35 PM'],['brook-st-cut-up.jpg','Finished: cut up and off the road, 3:45 PM'],['brook-st-cleared.jpg','Finished: the road clear, 3:46 PM']]],
-[3,[['horizon-dr-cleared.jpg','Finished: the road clear, 9:35 PM']]],
-[4,[['road-blocked.jpg','Tree across the road and on the wires'],['uprooted.jpg','Before the first cut, 8:06 AM'],['cutting-top.jpg','Working on the top, 8:13 AM'],['from-bucket.jpg','From the bucket, 8:36 AM'],['cut-up.jpg','Cut up and off the road, 9:13 AM'],['bucket-view','Video from the bucket, 8:36 AM']]],
-[5,[['truck-on-road.jpg','Truck in place, 9:33 AM'],['cones.jpg','Cones out, 9:36 AM'],['cones-and-line','Video of the line across the road, 9:33 AM']]],
+[1,[['tree-and-wires-derry.jpg', 'Tree down and wires hanging, 2:30 PM'],['brook-st-truck-in.jpg', 'The tree across the road and the bucket truck, 2:30 PM'],['brook-st-from-truck.jpg', 'From the truck, 2:33 PM'],['tree-across-derry.jpg', 'The tree across the road, 2:35 PM'],['brook-st-cut-up.jpg', 'Finished: cut up and off the road, 3:45 PM'],['brook-st-cleared.jpg', 'Finished: the road clear, 3:46 PM'],['brook-st-piled.jpg', 'The wood and brush piled off the road, 3:46 PM']]],
+[2,[['gulf-rd-before.jpg', 'Tree and transformer down, 5:45 PM']]],
+[3,[['horizon-dr-on-wires.jpg', 'Tree down on the wires, 9:17 PM'],['horizon-dr-over-road.jpg', 'The same tree over the road, 9:17 PM'],['horizon-dr-road-open.jpg', 'Finished: looking down the open road, 9:35 PM'],['horizon-dr-cleared.jpg', 'Finished: the road clear, 9:35 PM']]],
+[4,[['road-blocked.jpg', 'Tree across the road and on the wires'],['uprooted.jpg', 'Before the first cut, 8:06 AM'],['cutting-top.jpg', 'Working on the top, 8:13 AM'],['from-bucket.jpg', 'From the bucket, 8:36 AM'],['bucket-view', 'Video from the bucket, 8:36 AM'],['cut-up.jpg', 'Cut up and off the road, 9:13 AM'],['lakeside-cleared', 'Video of the road clear, 9:14 AM']]],
+[5,[['truck-on-road.jpg', 'Truck in place, 9:33 AM'],['cones-and-line', 'Video of the line across the road, 9:33 AM'],['cones.jpg', 'Cones out, 9:36 AM']]],
 [6,[['derry-road','Video walking the road, 10:59 AM'],['broken-trunk','Video of a broken trunk hung up in the trees, 11:02 AM']]],
-[7,[['limb-over-wires.jpg','A big limb over the wires, 1:00 PM'],['over-the-road.jpg','Looking down at the road, 1:25 PM'],['truck-by-lines','Video of the truck and the lines, 12:35 PM'],['limb-over-wires','Video from the bucket, 1:01 PM'],['over-the-wires','Video over the road, 1:25 PM']]],
-[8,[['limb-by-lines.jpg','A broken limb by the lines, 4:07 PM'],['limb-by-lines','Video of the broken limb, 4:06 PM']]],
-[11,[['scobie-before.jpg','The broken limb in the tree, 7:21 AM'],['scobie-from-bucket.jpg','From the bucket, 7:28 AM'],['scobie-limb-down.jpg','Finished: the limb cut and on the ground, 7:45 AM']]],
+[7,[['truck-by-lines', 'Video of the truck and the lines, 12:35 PM'],['limb-over-wires.jpg', 'A big limb over the wires, 1:00 PM'],['limb-over-wires', 'Video from the bucket, 1:01 PM'],['over-the-road.jpg', 'Looking down at the road, 1:25 PM'],['over-the-wires', 'Video over the road, 1:25 PM']]],
+[8,[['limb-by-lines', 'Video of the broken limb, 4:06 PM'],['limb-by-lines.jpg', 'A broken limb by the lines, 4:07 PM'],['bartley-hill-limb.jpg', 'Tree leaning into the lines, 4:07 PM'],['bartley-hill-lines.jpg', 'The lines through the woods, 4:10 PM'],['bartley-hill-in-wires.jpg', 'Branches in the lines, 4:10 PM']]],
+[9,[['kendall-pond-limbs-down.jpg', 'Limbs down, 5:14 PM']]],
+[10,[['rockingham-rd-before.jpg', 'Tree down on the wire, 5:59 PM'],['rockingham-rd-cut-up.jpg', 'Finished: cut up on the ground, 6:14 PM']]],
+[11,[['scobie-before.jpg', 'The broken limb in the tree, 7:21 AM'],['scobie-in-bucket.jpg', 'Up in the bucket, 7:26 AM'],['scobie-from-bucket.jpg', 'From the bucket, 7:28 AM'],['scobie-limb-down.jpg', 'Finished: the limb cut and on the ground, 7:45 AM']]],
 [12,[['n-shore-before.jpg','Tree leaning on the wire over the road, 11:03 AM'],['n-shore-after.jpg','After: the wires clear, 11:08 AM']]],
 [13,[['scenic-before.jpg','Tree leaning in the woods, 11:30 AM'],['scenic-after.jpg','After the work, 12:08 PM']]],
-[14,[['kilrea-tree-down.jpg','Tree down with its roots up, 12:51 PM']]]];
+[14,[['kilrea-trees', 'Video of the leaning and uprooted trees, 12:49 PM'],['kilrea-tree-down.jpg', 'Tree down with its roots up, 12:51 PM']]]];
 // POLES: jobs with a photo of the pole tag (pole-TAG.jpg; tag is only written when it differs from n).
 const POLES=[1,3,4,5,6,7,8,9,10,11,12,13,14];
 const $=i=>document.getElementById(i),pin=j=>`<span class="n">${j.n}</span>`,name=j=>`${j.st}, ${j.town}`;

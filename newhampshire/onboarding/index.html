@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Onboarding documents | Second Nature Tree Service</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self' data: blob:; img-src 'self' data: blob:; connect-src https://onboarding-documents.autumn-hall-f3ad.workers.dev; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="description" content="Sign and pick up onboarding documents.">
+<meta property="og:title" content="Onboarding documents"><meta property="og:description" content="Sign and pick up onboarding documents.">
+<link rel="canonical" href="https://peekskilltree.com/newhampshire/onboarding/">
+<link rel="stylesheet" href="../site.css?v=6"><link rel="stylesheet" href="app.css?v=1">
+</head><body data-api="https://onboarding-documents.autumn-hall-f3ad.workers.dev">
+<header><div class="w"><a href="/newhampshire/">Second Nature Tree Service</a>New Hampshire storm work, December 28 to 30, 2026</div></header>
+<nav aria-label="Pages"><ul><li><a href="/newhampshire/">Job Sheet</a></li><li><a href="/newhampshire/maps/">Maps</a></li><li><a href="/newhampshire/photos/">Photos</a></li><li><a href="/newhampshire/reimbursements/">Receipts</a></li><li><a href="/newhampshire/safety/">Safety</a></li><li><a href="/newhampshire/onboarding/" aria-current="page">Documents</a></li></ul></nav>
+<main class="w" id="app">
+<div class="top"><h2 id="h">Onboarding documents</h2><button class="alt hide" type="button" id="out">Log out</button></div>
+<noscript><p class="card">This page needs JavaScript turned on.</p></noscript>
+<p class="note hide" id="note" role="status"></p>
+
+<section id="v-wait"><p class="sub">Opening…</p></section>
+
+<section id="v-closed" class="hide"><div class="card"><h3>Not open yet</h3><p id="closedt">The documents aren’t ready on this page yet.</p></div></section>
+
+<section id="v-lock" class="hide"><div class="card narrow">
+<h3 id="lockh">Log in</h3><p class="sub" id="locks">Sign the documents or pick up the signed copies here. Each side has its own passcode.</p>
+<form id="lockf" novalidate>
+<fieldset class="pick" id="roles"><legend class="vh">What are you here for?</legend><label><input type="radio" name="role" value="signer"><span>I’m signing</span></label><label><input type="radio" name="role" value="receiver"><span>I’m picking up</span></label></fieldset>
+<input class="vh" type="text" name="username" id="user" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+<label for="pass">Passcode</label><input type="password" id="pass" autocomplete="current-password" autocapitalize="none" spellcheck="false">
+<div class="msg" id="lockm" role="alert"></div>
+<button type="submit" id="lockb">Log in</button>
+</form></div></section>
+
+<section id="v-setup" class="hide"><div class="card narrow">
+<h3>Pick the two passcodes</h3><p class="sub">This link works once. The passcodes lock the documents, and nobody can look them up later. You can change either one once you’re in.</p>
+<form id="setf" novalidate>
+<label for="p1">Yours, for signing <small>8 characters or more</small></label><input type="password" id="p1" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+<label for="p1b">Yours again</label><input type="password" id="p1b" autocomplete="new-password" autocapitalize="none" spellcheck="false">
+<label for="p2"><span id="p2l">The one you’ll give out</span>, for picking up <small>8 characters or more</small></label><input type="text" id="p2" autocomplete="off" autocapitalize="none" spellcheck="false">
+<p><button class="alt" type="button" id="p2m">Make one for me</button></p>
+<div class="msg" id="setm" role="alert"></div>
+<button type="submit" id="setb">Lock the documents</button>
+</form></div></section>
+
+<section id="v-home" class="hide">
+<div class="card hide" id="give"><h3 id="giveh">Send these two</h3><p class="sub">Text the page address and the passcode yourself. The passcode shows only until you log out.</p>
+<div class="copy"><code id="g1"></code><button class="alt" type="button" data-c="g1">Copy</button></div><div class="copy"><code id="g2"></code><button class="alt" type="button" data-c="g2">Copy</button></div></div>
+<div class="card" id="todo"><p class="tag" id="tag"></p><h3 id="hname"></h3><p class="sub" id="hsub"></p><ol class="parts" id="hparts"></ol>
+<div class="row"><button type="button" id="go">Sign now</button><button class="alt hide" type="button" id="mine">Download my copy</button></div><p class="foot hide" id="got"></p></div>
+<details class="card" id="opt"><summary>Passcodes and taking it down</summary><div>
+<form id="chf" novalidate><label for="cw">Change which passcode?</label><select id="cw"><option value="receiver" id="cwr">The pick-up passcode</option><option value="signer">Mine, for signing</option></select>
+<label for="cn">New passcode <small>8 characters or more</small></label><input type="text" id="cn" autocomplete="off" autocapitalize="none" spellcheck="false"><div class="msg" id="chm" role="alert"></div><button class="alt" type="submit" id="chb">Change it</button></form>
+<div id="downbox" class="hide"><h3>Take the signed copy down</h3><p class="sub">It stops being available on this page right away. The blank forms stay, so you can sign again.</p><button class="alt red" type="button" id="down">Take it down</button></div>
+</div></details></section>
+
+<section id="v-get" class="hide"><div class="card"><p class="tag" id="gtag"></p><h3 id="gname"></h3><p class="sub" id="gsub"></p><div id="glist"></div></div></section>
+
+<section id="v-sign" class="hide">
+<p><button class="alt" type="button" id="back">Back</button></p><p class="sub" id="signnote"></p><div class="msg" id="openmsg" role="alert"></div><div class="card hide" id="warn"></div>
+<div id="work" class="hide">
+<div class="card hide" id="fillcard"><h3>Fill in</h3><div id="fills"></div></div>
+<div class="card" id="sigcard"><h3>Your signature and initials, once</h3>
+<div class="row"><button class="alt on" id="mT" type="button" aria-pressed="true">Type it</button><button class="alt" id="mD" type="button" aria-pressed="false">Draw it</button></div>
+<div id="typed" class="two"><div><label for="sg">Type your name</label><input type="text" id="sg" autocomplete="off" spellcheck="false"></div><div><label for="in">Type your initials</label><input type="text" id="in" maxlength="5" autocomplete="off" spellcheck="false"></div></div>
+<div class="two pads"><div><div class="sub" id="l1">How it will look</div><canvas class="pad" id="cs"></canvas></div><div><div class="sub" id="l2">How it will look</div><canvas class="pad" id="ci"></canvas></div></div>
+<p id="clr" class="hide"><button class="alt" type="button" id="clear">Clear and redraw</button></p>
+<div id="placebox"><p class="sub" id="placenote"></p><button id="place" type="button"></button></div>
+<div id="status" role="status"></div></div>
+<div class="card"><h3>Read it over, then save</h3><p id="look"></p></div>
+<div id="pages"></div>
+<p class="foot">This puts your signature on the PDF. It doesn’t check who signed or keep a signing record the way DocuSign does.</p>
+</div></section>
+</main>
+<footer id="foot"><div class="w"><b><a href="https://peekskilltree.com/">Second Nature Tree Service</a></b><br>Peekskill, NY · <a href="tel:+19143915233">(914) 391-5233</a></div></footer>
+<div id="bar" class="hide"><div id="tools"><button class="alt" type="button" data-t="sign">Signature</button><button class="alt" type="button" data-t="initial">Initials</button><button class="alt" type="button" data-t="date">Date</button><button class="alt" type="button" data-t="text">Text</button><button class="alt" type="button" data-t="check" aria-label="X mark">X</button></div>
+<div><span id="left" role="status"></span><button class="alt" id="more" type="button">Add something</button><button class="alt hide" id="next" type="button">Next spot</button><button id="save" type="button">Save to this page</button></div></div>
+<div id="sheet" class="hide" role="dialog" aria-modal="false" aria-labelledby="shl"><div><label for="shi" id="shl"></label><input type="text" id="shi" autocomplete="off" spellcheck="false"><div class="row"><button class="alt" type="button" id="shs">Smaller</button><button class="alt" type="button" id="shb">Bigger</button><button class="alt" type="button" id="shr">Remove</button><button type="button" id="shd">Done</button></div></div></div>
+<div id="again" class="hide" role="dialog" aria-modal="true" aria-labelledby="agh"><form class="card narrow" id="agf" novalidate><h3 id="agh">Still there?</h3><p class="sub">The page locked itself after a while. Enter your passcode to pick up where you left off.</p><label for="agp">Passcode</label><input type="password" id="agp" autocomplete="current-password" autocapitalize="none" spellcheck="false"><div class="msg" id="agm" role="alert"></div><div class="row"><button type="submit" id="agb">Unlock</button><button class="alt" type="button" id="agx">Log out</button></div></form></div>
+<script src="sign.js?v=1"></script><script src="app.js?v=1"></script>
+</body></html>

@@ -60,3 +60,7 @@ main.w{padding:0;max-width:none}
 .pr{border-color:#000;color:#000}
 }
 .cap+.btns{margin-top:14px}
+.tag{margin-bottom:8px}
+#refcalc{margin:1.4rem 0}
+#refcalc .why{margin-top:14px}
+.box input::placeholder{color:#5f6d64;font-weight:400}

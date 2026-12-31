@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css?v=8">
-<link rel="stylesheet" href="../withholding/truck.css?v=3">
+<link rel="stylesheet" href="../withholding/truck.css?v=4">
 <link rel="stylesheet" href="review.css?v=1">
 </head><body>
 <header><div class="w"><a href="https://peekskilltree.com/">Second Nature Tree Service</a>Truck buyout options, for review</div></header>
@@ -11,12 +11,11 @@
 <div class="tabs" role="tablist" aria-label="Options">
 <button type="button" role="tab" id="t-clean" aria-controls="p-clean" aria-selected="true">Clean buyout</button>
 <button type="button" role="tab" id="t-storm" aria-controls="p-storm" aria-selected="false" tabindex="-1">Paid from storm work</button>
-<button type="button" role="tab" id="t-ref" aria-controls="p-ref" aria-selected="false" tabindex="-1">Referral share</button>
 </div>
 <section id="p-clean" role="tabpanel" aria-labelledby="t-clean">
 <h2>Clean buyout</h2>
-<p class="bt">The traditional way: a set price, a down payment and even monthly payments. The storm share stays separate. Below is the page the seller sees.</p>
-<iframe id="seller" src="../withholding/?v=11" title="The page the seller sees"></iframe>
+<p class="bt">The traditional way: a set price, a down payment and even monthly payments. The referral share is separate and has its own sliders. Below is the page the seller sees.</p>
+<iframe id="seller" src="../withholding/?v=12" title="The page the seller sees"></iframe>
 </section>
 <section id="p-storm" role="tabpanel" aria-labelledby="t-storm" hidden>
 <h2>Paid from storm work</h2>
@@ -51,25 +50,7 @@
 <div class="btns"><button type="button" id="reset1">Start over</button></div>
 </div>
 </section>
-<section id="p-ref" role="tabpanel" aria-labelledby="t-ref" hidden>
-<h2>Referral share</h2>
-<p class="bt">See how a slow drop would add up. The numbers here are examples, not an offer, and are not on the seller's page.</p>
-<div class="calc">
-<div class="f"><div class="fr"><label for="start">Starting share (example)</label><span class="box"><input id="start" type="text" inputmode="decimal" autocomplete="off" value="10">%</span></div>
-<input type="range" id="start-r" aria-label="Starting share (example), slider" min="0" max="30" step="1" value="10"></div>
-<div class="f"><div class="fr"><label for="drop">Goes down each year by (example)</label><span class="box"><input id="drop" type="text" inputmode="decimal" autocomplete="off" value="1">%</span></div>
-<input type="range" id="drop-r" aria-label="Goes down each year by (example), slider" min="0" max="5" step="0.5" value="1"></div>
-<div class="f"><div class="fr"><label for="storms2">Storms a year (example)</label><span class="box"><input id="storms2" type="text" inputmode="decimal" autocomplete="off" value="10"></span></div>
-<input type="range" id="storms2-r" aria-label="Storms a year (example), slider" min="0" max="40" step="1" value="10"></div>
-<div class="f"><div class="fr"><label for="each2">What a storm brings in (example)</label><span class="box">$<input id="each2" type="text" inputmode="decimal" autocomplete="off" value="7,700"></span></div>
-<input type="range" id="each2-r" aria-label="What a storm brings in (example), slider" min="0" max="30000" step="100" value="7700"></div>
-<table class="wh yrs"><thead><tr><th>Year</th><th>Share</th><th>Paid that year</th></tr></thead><tbody id="rows"></tbody>
-<tfoot><tr><td>Total</td><td></td><td id="total"></td></tr></tfoot></table>
-<p class="cap" id="end" role="status"></p>
-<div class="btns"><button type="button" id="reset2">Start over</button></div>
-</div>
-</section>
 </main>
 <footer><div class="w"><b><a href="https://peekskilltree.com/">Second Nature Tree Service</a></b><br>Peekskill, NY · <a href="tel:+19143915233">(914) 391-5233</a></div></footer>
-<script src="review.js?v=1"></script>
+<script src="review.js?v=2"></script>
 </body></html>

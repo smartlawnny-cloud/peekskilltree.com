@@ -19,8 +19,11 @@ const JOBS=[
 {n:8,tag:6,job:'6223226',day:1,st:'14 Bartley Hill Rd',town:'Londonderry',pole:'6',tel:'6',work:'Take down',at:[211,333],time:'4:05 PM',off:[-10,17]},
 {n:9,tag:12,job:'6217883',day:1,st:'Kendall Pond Rd, near 27',town:'Derry',pole:'31, 90H-2 / 20T',tel:'2',work:'Take down',at:[689,700],time:'5:10 PM'},
 {n:10,tag:13,job:'6221210',day:1,st:'101 Rockingham Rd',town:'Derry',pole:'91 / 32',tel:'FP 51',work:'Take down',at:[839,589],time:'5:57 PM'},
-{n:11,tag:7,job:'6221695',day:2,st:'60 Scobie Pond Rd',town:'Derry',pole:'10 / 13Y',work:'Remove limb',at:[599,221],time:'7:19 AM'}];
-const DAYS=[['Monday, December 28',[200,330,1560,800]],['Tuesday, December 29',[20,60,2290,900]],['Wednesday, December 30',[100,60,1200,600]]];
+{n:11,tag:7,job:'6221695',day:2,st:'60 Scobie Pond Rd',town:'Derry',pole:'10 / 13Y',work:'Remove limb',at:[599,221],time:'7:19 AM'},
+{n:12,tag:'n-shore',job:'6235025',day:2,st:'150 N Shore Rd',town:'Derry',pole:'20 / 24',tel:'43-80',work:'Take down',at:[1561,566],time:'by 11:03 AM'},
+{n:13,tag:'scenic',job:'6225076',day:2,st:'30 Scenic Rd',town:'Derry',pole:'11A, 11 / 28R-11',work:'Take down',at:[797,212],time:'by 11:30 AM'},
+{n:14,tag:'kilrea',job:'6225688',day:2,st:'63 Kilrea Rd',town:'Derry',pole:'17-23, 147P',work:'Take down',at:[1240,783],time:'12:47 PM'}];
+const DAYS=[['Monday, December 28',[200,330,1560,800]],['Tuesday, December 29',[20,60,2290,900]],['Wednesday, December 30',[440,60,1300,860]]];
 const TOWNS=[['Derry',930,700],['Londonderry',375,745],['Sandown',1800,120],['East Derry',1010,325]],REFS=[['I-93',572,650],['102',330,1000],['28',1120,868],['111',1560,885],['121',1590,250]];
 const LOG=[['Sunday, December 27','234.8 miles',[['4:21 PM','Left Peekskill, New York.'],['6:41 PM','Stop in Manchester, Connecticut. Back on the road at 7:22 PM.'],['9:47 PM','Arrived in Manchester, New Hampshire.']]],
 ['Monday, December 28','46.6 miles',[['8:12 AM','Left Manchester, in Derry by 8:30 AM.'],['About 2:44 PM','Getting a tree off the road in Derry.'],['5:25 to 8:34 PM','Three runs on Derry roads, 23.5 miles.'],['8:52 PM','On to Londonderry, there at 9:19 PM.'],['10:07 PM','Back in Manchester.']]],
@@ -33,9 +36,12 @@ const PICS=[
 [6,[['derry-road','Video walking the road, 10:59 AM'],['broken-trunk','Video of a broken trunk hung up in the trees, 11:02 AM']]],
 [7,[['limb-over-wires.jpg','A big limb over the wires, 1:00 PM'],['over-the-road.jpg','Looking down at the road, 1:25 PM'],['truck-by-lines','Video of the truck and the lines, 12:35 PM'],['limb-over-wires','Video from the bucket, 1:01 PM'],['over-the-wires','Video over the road, 1:25 PM']]],
 [8,[['limb-by-lines.jpg','A broken limb by the lines, 4:07 PM'],['limb-by-lines','Video of the broken limb, 4:06 PM']]],
-[11,[['scobie-before.jpg','The broken limb in the tree, 7:21 AM'],['scobie-from-bucket.jpg','From the bucket, 7:28 AM'],['scobie-limb-down.jpg','Finished: the limb cut and on the ground, 7:45 AM']]]];
+[11,[['scobie-before.jpg','The broken limb in the tree, 7:21 AM'],['scobie-from-bucket.jpg','From the bucket, 7:28 AM'],['scobie-limb-down.jpg','Finished: the limb cut and on the ground, 7:45 AM']]],
+[12,[['n-shore-before.jpg','Tree leaning on the wire over the road, 11:03 AM'],['n-shore-after.jpg','After: the wires clear, 11:08 AM']]],
+[13,[['scenic-before.jpg','Tree leaning in the woods, 11:30 AM'],['scenic-after.jpg','After the work, 12:08 PM']]],
+[14,[['kilrea-tree-down.jpg','Tree down with its roots up, 12:51 PM']]]];
 // POLES: jobs with a photo of the pole tag (pole-TAG.jpg; tag is only written when it differs from n).
-const POLES=[1,3,4,5,6,7,8,9,10,11];
+const POLES=[1,3,4,5,6,7,8,9,10,11,12,13,14];
 const $=i=>document.getElementById(i),pin=j=>`<span class="n">${j.n}</span>`,name=j=>`${j.st}, ${j.town}`;
 const media=j=>(PICS.find(g=>g[0]===j.n)||[0,[]])[1],isV=f=>!/jpg$/.test(f),count=(c,w)=>c?`${c} ${w}${c>1?'s':''}`:'';
 const ptxt=j=>j.pole+(j.tel?`<br>Telephone tag ${j.tel}`:'');

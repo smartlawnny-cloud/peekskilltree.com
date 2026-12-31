@@ -23,10 +23,9 @@
 <li><b>The truck</b>We hold the title from day one and cover the insurance, repairs and inspections. You hold a lien on it until it is paid off.</li>
 <li><b>Slow months</b>We can skip a payment when there is not enough work, up to six months in a row.</li>
 <li><b>Paying early</b>We can pay extra or pay it all off any time, with no penalty and no interest for the months left.</li>
-<li><b>Your share</b>You also get 10% per storm to start, separate from the loan. It comes down slowly over time. How fast is something for us to talk about.</li>
 </ul>
 <section class="calc" id="calc">
-<h3>Try the truck numbers</h3>
+<h3>Try the numbers</h3>
 <p class="sub">Slide or type to see what the truck payment comes to. This is for talking it over and does not change the offer above.</p>
 <div class="f"><div class="fr"><label for="price">Truck price</label><span class="box">$<input id="price" type="text" inputmode="decimal" autocomplete="off" value="50,000"></span></div>
 <input type="range" id="price-r" aria-label="Truck price, slider" min="0" max="150000" step="1000" value="50000"></div>
@@ -44,27 +43,10 @@
 </dl>
 <p class="why" id="why" role="status" hidden></p>
 <p class="cap">These figures assume even monthly payments with none skipped.</p>
-</section>
-<section class="calc" id="storm">
-<h3>Try the storm share</h3>
-<p class="sub">Your share of storm work is separate from the truck. Pick how much it comes down each year to see how it would go. The storm numbers are examples.</p>
-<div class="f"><div class="fr"><label for="cut">Starting share</label><span class="box"><input id="cut" type="text" inputmode="decimal" autocomplete="off" value="10">%</span></div>
-<input type="range" id="cut-r" aria-label="Starting share, slider" min="0" max="30" step="1" value="10"></div>
-<div class="f"><div class="fr"><label for="drop">Comes down each year by</label><span class="box"><input id="drop" type="text" inputmode="decimal" autocomplete="off" value="0">%</span></div>
-<input type="range" id="drop-r" aria-label="Comes down each year by, slider" min="0" max="5" step="0.5" value="0"></div>
-<div class="f"><div class="fr"><label for="storms">Storms a year (example)</label><span class="box"><input id="storms" type="text" inputmode="decimal" autocomplete="off" value="10"></span></div>
-<input type="range" id="storms-r" aria-label="Storms a year (example), slider" min="0" max="40" step="1" value="10"></div>
-<div class="f"><div class="fr"><label for="each">What a storm brings in (example)</label><span class="box">$<input id="each" type="text" inputmode="decimal" autocomplete="off" value="7,700"></span></div>
-<input type="range" id="each-r" aria-label="What a storm brings in (example), slider" min="0" max="30000" step="100" value="7700"></div>
-<p class="why" id="pick" role="status">Pick how much it comes down each year to see the years laid out.</p>
-<table class="wh" id="yrs" hidden><thead><tr><th>Year</th><th>Share</th><th>Paid that year</th></tr></thead><tbody id="rows"></tbody></table>
-<p class="cap" id="end" hidden></p>
-</section>
-<section class="calc" id="sendbox">
 <div class="btns"><button type="button" id="send">Send these numbers</button><button type="button" id="reset">Start over</button></div>
 <p class="msg" id="msg" role="status"></p>
 <input class="lk" id="lk" readonly hidden aria-label="Link with these numbers">
-<p class="cap">The link carries the numbers from both calculators. Whoever opens it sees them here and can change them and send a new link back. This page does not save anything.</p>
+<p class="cap">The link carries your numbers. Whoever opens it sees them here and can change them and send a new link back. This page does not save anything.</p>
 </section>
 <section class="terms" id="terms">
 <h2>Draft terms</h2>
@@ -80,14 +62,11 @@
 <li><b>Paying early</b><p>The buyer can pay extra or pay off the whole loan at any time, with no prepayment penalty. The loan uses simple interest, figured only on the unpaid balance. Extra payments go to the principal. On an early payoff, the buyer owes the interest built up to that day and none for the months left.</p></li>
 <li><b>Insurance and upkeep</b><p>The buyer insures the truck and pays for repairs and inspections.</p></li>
 <li><b>If the truck is totaled</b><p>If that happens before the loan is paid off, the insurance money pays the seller's remaining balance first. The buyer keeps the rest.</p></li>
-<li><b>Share of each storm</b><p>The buyer also pays the seller a share of each storm, starting at 10% and coming down slowly over time. This is separate from the loan and does not pay it down. How fast it comes down, and whether it ends, is still to be talked about.</p></li>
 </ol>
 <h3>Still to settle</h3>
 <ul>
 <li><b>The truck's value</b>Confirm that the truck is worth about $50,000, since the price rests on that.</li>
 <li><b>Down payment</b>When the $5,000 is due.</li>
-<li><b>What the share is counted on</b>All storms or only certain trucks, and whether drive time is left out.</li>
-<li><b>The share over time</b>How fast it comes down, and whether it ends.</li>
 <li><b>Skipped months</b>How many times the six months can be used over the 5 years.</li>
 <li><b>If payments stop</b>What happens if the buyer still cannot pay after six skipped months.</li>
 <li><b>If the insurance falls short</b>What happens if the truck is totaled and the insurance pays less than the balance.</li>
@@ -99,18 +78,7 @@
 <div class="sg"><p>Buyer: <span class="bl" role="img" aria-label="blank"></span></p><p>Seller: <span class="bl" role="img" aria-label="blank"></span></p><p>Date: <span class="bl" role="img" aria-label="blank"></span></p></div>
 <p>A lawyer and an accountant should look this over before anyone signs.</p>
 </section>
-<section class="terms" id="share">
-<h2>The share over time</h2>
-<p class="sub">Background for a conversation, not an offer. These are common ways to handle a share for someone who made the introduction. They come from other lines of work, not storm work.</p>
-<ul>
-<li><b>One time</b>A single payment for making the connection. UpCounsel, a legal site, calls this the typical introduction fee.</li>
-<li><b>For a set time</b>A share of the work for an agreed period after the introduction. ReferralHero's guide to finder's fees says most agreements cover a defined period.</li>
-<li><b>Stepping down</b>A share that starts at one level and gets lower over the years. Sakas and Company, which advises marketing agencies, suggests this, and music lawyers describe the same thing in managers' contracts.</li>
-<li><b>As long as the work lasts</b>A share with no end date. Sakas and Company says some agencies pay this way, and that they tend to regret it later.</li>
-</ul>
-<p>Whichever way we go, the agreement should say in plain words what the share is counted on and how it comes down over time.</p>
-</section>
 </main>
 <footer><div class="w"><b><a href="https://peekskilltree.com/">Second Nature Tree Service</a></b><br>Peekskill, NY · <a href="tel:+19143915233">(914) 391-5233</a></div></footer>
-<script src="truck.js?v=3"></script>
+<script src="truck.js?v=4"></script>
 </body></html>

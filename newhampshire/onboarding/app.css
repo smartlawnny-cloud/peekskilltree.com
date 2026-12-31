@@ -41,4 +41,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--pin)!importan
 .foot{font-size:15px;color:var(--soft);margin-top:12px}
 #allb{width:100%;min-height:54px;font-size:18px}#all .sub{text-align:center;margin:6px 0 14px!important}
 .acts{display:flex;gap:8px;flex:none}@media(max-width:480px){#plist .get{flex-wrap:wrap}#plist .get>div:first-child{flex:1 1 100%}}
+
+.keep{background:#fdf3e7;border-left:4px solid #c2410c;padding:12px 14px;margin-top:16px}
+#have{border-top:1px solid var(--line);margin-top:6px;padding-top:18px}#haveb{width:100%}#app .tick{display:flex;gap:12px;align-items:center;min-height:46px;margin:0;font-weight:600;cursor:pointer}.tick input{width:24px;height:24px;flex:none;accent-color:var(--green)}
 #lockf:not(:has(input[name=role]:checked)) #step2{display:none}#lockb{width:100%}

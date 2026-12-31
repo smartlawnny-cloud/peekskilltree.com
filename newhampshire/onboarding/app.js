@@ -37,7 +37,9 @@ async function sendFile(kind, k, info, pdf) { const s = b64(await lock(k, pack(i
 function view(v) { VIEWS.forEach(x => show('v-' + x, x === v)); show('out', ['home', 'get'].includes(v)); show('foot', v !== 'sign'); $('h').textContent = v === 'sign' && blank ? 'Sign: ' + blank.info.name : 'Onboarding documents'; scrollTo(0, 0); }
 function note(t, bad) { $('note').textContent = t || ''; $('note').className = 'note' + (t ? '' : ' hide') + (bad ? ' err' : ''); }
 const when = t => new Date(t).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const lastDay = (t, o) => new Date(t - 1).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'America/New_York', ...o });
 const pagesOf = p => p.from === p.to ? 'Page ' + p.from : 'Pages ' + p.from + ' to ' + p.to;
+const cap = t => t[0].toUpperCase() + t.slice(1);
 const el = (t, x, c) => { const e = document.createElement(t); if (x != null) e.textContent = x; if (c) e.className = c; return e; };
 async function busy(b, t, f) { const o = b.textContent; b.disabled = true; b.textContent = t; try { return await f(); } finally { b.disabled = false; b.textContent = o; } }
 let libs = null; const loadLibs = () => libs || (libs = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'pdf.js?v=1'; s.onload = ok; s.onerror = () => { libs = null; s.remove(); no(new Fail('The signing tool didn’t load. Check your signal and try again.', 0)); }; document.body.append(s); }));
@@ -78,11 +80,12 @@ $('out').onclick = async () => { try { await call('logout'); } catch (e) {} gone
 
 /* ---------- the signer's side ---------- */
 async function goHome() {
-  home = await api('home'); if (home.blank && !blank) blank = await fetchFile(home.blank, key, 'blank'); const s = home.signed, n = home.downloads.length, who = blank && blank.info.receiver || 'the other side';
-  $('tag').textContent = s ? 'Signed' : 'Ready to sign'; $('tag').classList.toggle('ok', !!s); $('hname').textContent = blank ? blank.info.name : 'No forms here'; $('hsub').textContent = s ? 'Signed and saved here ' + when(s.at) + '. ' + (n ? '' : 'It’s ready for ' + who + ' to pick up.') : 'Fill in your numbers, sign once, and it’s ready for ' + who + ' to pick up here.';
+  home = await api('home'); if (home.blank && !blank) blank = await fetchFile(home.blank, key, 'blank'); const s = home.signed, n = home.downloads.length, off = home.gone, who = blank && blank.info.receiver || 'the other side';
+  $('tag').textContent = s ? 'Signed' : off ? 'Off the page' : 'Ready to sign'; $('tag').classList.toggle('ok', !!s); $('hname').textContent = blank ? blank.info.name : 'No forms here'; $('hsub').textContent = s ? 'Signed and saved here ' + when(s.at) + '. ' + (n ? '' : 'It’s ready for ' + who + ' to pick up.') : off ? (off.what === 'confirmed' ? cap(who) + ' confirmed having the signed forms ' + when(off.at) + ', so' : 'The 7 days are up, so') + ' the signed copy is off this page.' : 'Fill in your numbers, sign once, and it’s ready for ' + who + ' to pick up here.';
   $('hparts').textContent = ''; (blank ? blank.info.parts : []).forEach(p => { const li = el('li', p.name); li.append(el('small', pagesOf(p))); $('hparts').append(li); });
+  show('keep', s); if (s) { $('keept').textContent = 'The signed copy comes off this page after ' + lastDay(s.until, { weekday: 'long' }) + ', or sooner if ' + who + ' confirms having it.'; }
   show('got', s); $('got').textContent = n ? 'Opened with the pick-up passcode ' + (n > 1 ? n + (n > 9 ? ' times or more' : ' times') + ', last on ' : 'on ') + when(home.downloads[0]) + '.': 'Not opened with the pick-up passcode yet.';
-  $('go').textContent = s ? 'Sign again' : 'Sign now'; $('go').classList.toggle('alt', !!s); show('go', blank); show('mine', s); show('downbox', s); $('cwr').textContent = blank && blank.info.receiver ? blank.info.receiver + '’s, for picking up' : 'The pick-up passcode'; drawPapers(); $('psub').textContent = who + ' can download each one as soon as you add it.'; view('home');
+  $('go').textContent = s || off ? 'Sign again' : 'Sign now'; $('go').classList.toggle('alt', !!(s || off)); show('go', blank); show('mine', s); show('downbox', s); $('cwr').textContent = blank && blank.info.receiver ? blank.info.receiver + '’s, for picking up' : 'The pick-up passcode'; drawPapers(); $('psub').textContent = who + ' can download each one as soon as you add it.'; view('home');
 }
 $('go').onclick = () => busy($('go'), 'Opening…', async () => { try { note(); await loadLibs(); $('signnote').textContent = blank.info.note || ''; view('sign'); await SIGN.open(blank.pdf.slice(), blank.info.name + '.pdf', blank.info.spots, save); } catch (e) { view('home'); note(e.message, 1); } });
 async function save(pdf) { const { spots, note: _, ...info } = blank.info; await sendFile('signed', key, info, pdf); picked = null; setTimeout(async () => { SIGN.close(); try { await goHome(); note('Signed and saved to this page.'); } catch (e) { note('It’s saved, but this page didn’t refresh: ' + e.message, 1); view('home'); } }, 0); }
@@ -125,23 +128,31 @@ async function pictures(see) {
 }
 
 /* ---------- the pick-up side ---------- */
+const GOT = 'onboarding-got'; let have = null;
+// The button to confirm shows only once every signed form in this copy was downloaded here
+function offer() { show('have', have && have.done); show('havebox', 0); show('haveb', 1); $('havec').checked = false; $('havey').disabled = true; $('havem').textContent = ''; }
+function took(id, name) { if (!have || have.id !== id) return; if (name) have.left.delete(name); if (name && have.left.size || have.done) return; have.done = true; try { localStorage.setItem(GOT, id); } catch (e) {} offer(); }
+$('haveb').onclick = () => { show('havebox', 1); show('haveb', 0); $('havec').focus(); };
+$('haven').onclick = offer; $('havec').onchange = () => { $('havey').disabled = !$('havec').checked; };
+$('havey').onclick = () => { if (!have || !$('havec').checked) return; const id = have.id; busy($('havey'), 'Taking them off…', async () => { try { await api('confirm', { id }); have = null; try { localStorage.removeItem(GOT); } catch (e) {} await goGet(); note('Thank you. The signed forms are off this page.'); } catch (e) { $('havem').textContent = e.message; } }); };
 const title = i => [i.sender, i.name, 'signed'].filter(Boolean).join(' - ') + '.pdf';
 function hand(bytes, name) { const u = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 120000); }
 async function goGet() {
-  home = await api('home'); const s = home.signed, more = home.extras || []; $('glist').textContent = ''; show('all', s || more.length);
-  if (!s && !more.length) { $('gname').textContent = 'Not signed yet'; $('gsub').textContent = 'The signed forms will be here once they’re ready.'; return view('get'); }
+  home = await api('home'); const s = home.signed, off = home.gone, more = home.extras || [], why = !off ? '' : off.what === 'confirmed' ? 'The signed forms came off this page ' + when(off.at) + ', once you confirmed you have them.' : 'The signed forms came off this page because the 7 days are up. If you still need them, ask to have them signed again.'; have = null; $('glist').textContent = ''; show('all', s || more.length);
+  if (!s && !more.length) { offer(); $('gname').textContent = off ? 'Forms are off this page' : 'Not signed yet'; $('gsub').textContent = why || 'The signed forms will be here once they’re ready.'; return view('get'); }
   picked = s ? await fetchFile(s, key, 'signed') : null; const papers = []; for (const m of more) { const f = await fetchFile(m, key, m.kind), own = f.info.own; papers.push({ name: f.info.name, sender: f.info.sender, own: own ? f.pdf.slice(0, own) : f.pdf, flat: own ? f.pdf.slice(own) : f.pdf }); }
   const i = picked && picked.info, parts = i ? i.parts : [], from = i ? i.sender : papers[0].sender, n = parts.length, k = papers.length, count = (x, w) => x + ' ' + w + (x === 1 ? '' : 's');
-  $('gname').textContent = (from ? from + ': ' : '') + (s ? k ? 'signed forms and insurance' : 'signed forms' : 'insurance'); $('gsub').textContent = s ? 'Signed ' + new Date(s.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'The forms aren’t signed yet.';
+  $('gname').textContent = (from ? from + ': ' : '') + (s ? k ? 'signed forms and insurance' : 'signed forms' : 'insurance'); $('gsub').textContent = s ? 'Signed ' + new Date(s.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + '. Save a copy by ' + lastDay(s.until) + ', when the signed forms come off this page.' : why || 'The forms aren’t signed yet.';
+  if (s) { let was = null; try { was = localStorage.getItem(GOT); } catch (e) {} have = { id: s.id, left: new Set(parts.map(p => p.name)), done: was === s.id }; } offer();
   const wire = (x, f) => { x.onclick = () => busy(x, 'Downloading…', async () => { try { note(); await f(); } catch (e) { note(e.message, 1); } }); };
   const row = (name, f) => { const d = el('div', null, 'get'), x = el('button', 'Download', 'alt'); x.type = 'button'; x.setAttribute('aria-label', 'Download ' + name); d.append(el('b', name), x); $('glist').append(d); wire(x, f); };
   $('allsub').textContent = [n && count(n, 'form'), k && count(k, 'insurance certificate')].filter(Boolean).join(' and ') + ' in one PDF'; let whole = null;
   wire($('allb'), async () => {
-    if (!k) return hand(picked.pdf, title(i));
+    if (!k) { hand(picked.pdf, title(i)); return took(s.id); }
     if (!whole) { await loadLibs(); const { PDFDocument } = PDFLib, o = await PDFDocument.create(); for (const b of [picked && picked.pdf, ...papers.map(p => p.flat)]) if (b) { const a = await PDFDocument.load(b); (await o.copyPages(a, a.getPageIndices())).forEach(y => o.addPage(y)); } whole = await o.save(); }
-    hand(whole, [from, s ? i.name : 'Insurance', s ? 'signed, with insurance' : ''].filter(Boolean).join(' - ') + '.pdf');
+    hand(whole, [from, s ? i.name : 'Insurance', s ? 'signed, with insurance' : ''].filter(Boolean).join(' - ') + '.pdf'); if (s) took(s.id);
   });
-  if (n > 1) parts.forEach(p => row(p.name, async () => { await loadLibs(); const { PDFDocument } = PDFLib, a = await PDFDocument.load(picked.pdf), o = await PDFDocument.create(); (await o.copyPages(a, Array.from({ length: p.to - p.from + 1 }, (_, k) => p.from - 1 + k))).forEach(y => o.addPage(y)); hand(await o.save(), title({ sender: i.sender, name: p.name })); }));
+  if (n > 1) parts.forEach(p => row(p.name, async () => { await loadLibs(); const { PDFDocument } = PDFLib, a = await PDFDocument.load(picked.pdf), o = await PDFDocument.create(); (await o.copyPages(a, Array.from({ length: p.to - p.from + 1 }, (_, k) => p.from - 1 + k))).forEach(y => o.addPage(y)); hand(await o.save(), title({ sender: i.sender, name: p.name })); took(s.id, p.name); }));
   papers.forEach(p => row(p.name, async () => hand(p.own, [p.sender, p.name].filter(Boolean).join(' - ') + '.pdf')));
   view('get');
 }

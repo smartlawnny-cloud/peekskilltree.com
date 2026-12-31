@@ -5,7 +5,7 @@
 <meta name="description" content="Sign and pick up onboarding documents.">
 <meta property="og:title" content="Onboarding documents"><meta property="og:description" content="Sign and pick up onboarding documents.">
 <link rel="canonical" href="https://peekskilltree.com/newhampshire/onboarding/">
-<link rel="stylesheet" href="../site.css?v=6"><link rel="stylesheet" href="app.css?v=1">
+<link rel="stylesheet" href="../site.css?v=7"><link rel="stylesheet" href="app.css?v=2">
 </head><body data-api="https://onboarding-documents.autumn-hall-f3ad.workers.dev">
 <header><div class="w"><a href="/newhampshire/">Second Nature Tree Service</a>New Hampshire storm work, December 28 to 30, 2026</div></header>
 <nav aria-label="Pages"><ul><li><a href="/newhampshire/">Job Sheet</a></li><li><a href="/newhampshire/maps/">Maps</a></li><li><a href="/newhampshire/photos/">Photos</a></li><li><a href="/newhampshire/reimbursements/">Receipts</a></li><li><a href="/newhampshire/safety/">Safety</a></li><li><a href="/newhampshire/onboarding/" aria-current="page">Documents</a></li></ul></nav>
@@ -50,7 +50,7 @@
 <div id="downbox" class="hide"><h3>Take the signed copy down</h3><p class="sub">It stops being available on this page right away. The blank forms stay, so you can sign again.</p><button class="alt red" type="button" id="down">Take it down</button></div>
 </div></details></section>
 
-<section id="v-get" class="hide"><div class="card"><p class="tag" id="gtag"></p><h3 id="gname"></h3><p class="sub" id="gsub"></p><div id="glist"></div></div></section>
+<section id="v-get" class="hide"><div class="card"><h3 id="gname"></h3><p class="sub" id="gsub"></p><div id="all" class="hide"><button type="button" id="allb">Download all</button><p class="sub" id="allsub"></p></div><div id="glist"></div></div></section>
 
 <section id="v-sign" class="hide">
 <p><button class="alt" type="button" id="back">Back</button></p><p class="sub" id="signnote"></p><div class="msg" id="openmsg" role="alert"></div><div class="card hide" id="warn"></div>
@@ -73,5 +73,5 @@
 <div><span id="left" role="status"></span><button class="alt" id="more" type="button">Add something</button><button class="alt hide" id="next" type="button">Next spot</button><button id="save" type="button">Save to this page</button></div></div>
 <div id="sheet" class="hide" role="dialog" aria-modal="false" aria-labelledby="shl"><div><label for="shi" id="shl"></label><input type="text" id="shi" autocomplete="off" spellcheck="false"><div class="row"><button class="alt" type="button" id="shs">Smaller</button><button class="alt" type="button" id="shb">Bigger</button><button class="alt" type="button" id="shr">Remove</button><button type="button" id="shd">Done</button></div></div></div>
 <div id="again" class="hide" role="dialog" aria-modal="true" aria-labelledby="agh"><form class="card narrow" id="agf" novalidate><h3 id="agh">Still there?</h3><p class="sub">The page locked itself after a while. Enter your passcode to pick up where you left off.</p><label for="agp">Passcode</label><input type="password" id="agp" autocomplete="current-password" autocapitalize="none" spellcheck="false"><div class="msg" id="agm" role="alert"></div><div class="row"><button type="submit" id="agb">Unlock</button><button class="alt" type="button" id="agx">Log out</button></div></form></div>
-<script src="sign.js?v=1"></script><script src="app.js?v=1"></script>
+<script src="sign.js?v=1"></script><script src="app.js?v=2"></script>
 </body></html>

@@ -98,12 +98,13 @@ $('chf').onsubmit = async e => {
 const title = i => [i.sender, i.name, 'signed'].filter(Boolean).join(' - ') + '.pdf';
 function hand(bytes, name) { const u = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 120000); }
 async function goGet() {
-  home = await api('home'); const s = home.signed; $('glist').textContent = ''; $('gtag').textContent = s ? 'Signed' : 'Not signed yet'; $('gtag').classList.toggle('ok', !!s);
-  if (!s) { $('gname').textContent = 'Nothing to pick up yet'; $('gsub').textContent = 'The signed copies will show here once they’re saved. Log in again later to check.'; return view('get'); }
-  picked = await fetchFile(s, key, 'signed'); const i = picked.info, last = Math.max(...i.parts.map(p => p.to)); $('gname').textContent = (i.sender ? i.sender + ': ' : '') + i.name; $('gsub').textContent = 'Signed and saved here ' + when(s.at) + '.';
-  const line = (name, sub, b, f) => { const d = el('div', null, 'get'), t = el('div'); t.append(el('b', name), el('small', sub)); const x = el('button', 'Download', b); x.type = 'button'; x.setAttribute('aria-label', 'Download ' + name); x.onclick = () => busy(x, 'Getting it…', async () => { try { await f(); note('Downloaded: ' + name + '.'); } catch (e) { note(e.message, 1); } }); d.append(t, x); $('glist').append(d); };
-  line('Everything in one PDF', last + ' pages', '', async () => hand(picked.pdf, title(i)));
-  if (i.parts.length > 1) i.parts.forEach(p => line(p.name, pagesOf(p), 'alt', async () => { await loadLibs(); const { PDFDocument } = PDFLib, a = await PDFDocument.load(picked.pdf), o = await PDFDocument.create(); (await o.copyPages(a, Array.from({ length: p.to - p.from + 1 }, (_, n) => p.from - 1 + n))).forEach(x => o.addPage(x)); hand(await o.save(), title({ sender: i.sender, name: p.name })); }));
+  home = await api('home'); const s = home.signed; $('glist').textContent = ''; show('all', s);
+  if (!s) { $('gname').textContent = 'Not signed yet'; $('gsub').textContent = 'The signed forms will be here once they’re ready.'; return view('get'); }
+  picked = await fetchFile(s, key, 'signed'); const i = picked.info, n = i.parts.length; $('gname').textContent = (i.sender ? i.sender + ': ' : '') + 'signed forms'; $('gsub').textContent = 'Signed ' + new Date(s.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const wire = (x, f) => { x.onclick = () => busy(x, 'Downloading…', async () => { try { note(); await f(); } catch (e) { note(e.message, 1); } }); };
+  $('allsub').textContent = n > 1 ? 'All ' + n + ' forms in one PDF' : 'One PDF'; wire($('allb'), async () => hand(picked.pdf, title(i)));
+  if (n > 1) i.parts.forEach(p => { const d = el('div', null, 'get'), x = el('button', 'Download', 'alt'); x.type = 'button'; x.setAttribute('aria-label', 'Download ' + p.name); d.append(el('b', p.name), x); $('glist').append(d);
+    wire(x, async () => { await loadLibs(); const { PDFDocument } = PDFLib, a = await PDFDocument.load(picked.pdf), o = await PDFDocument.create(); (await o.copyPages(a, Array.from({ length: p.to - p.from + 1 }, (_, k) => p.from - 1 + k))).forEach(y => o.addPage(y)); hand(await o.save(), title({ sender: i.sender, name: p.name })); }); });
   view('get');
 }
 

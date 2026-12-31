@@ -40,3 +40,4 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--pin)!importan
 #sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -4px 20px #0005;padding:16px 16px calc(16px + env(safe-area-inset-bottom));z-index:7;border-radius:16px 16px 0 0}#sheet>div{max-width:560px;margin:0 auto}#sheet label{margin-top:0}#shd{margin-left:auto}
 #again{position:fixed;inset:0;z-index:20;background:#e9efea;display:grid;place-items:center;padding:16px}
 .foot{font-size:15px;color:var(--soft);margin-top:12px}
+#allb{width:100%;min-height:54px;font-size:18px}#all .sub{text-align:center;margin:6px 0 14px!important}

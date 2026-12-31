@@ -1,0 +1,18 @@
+/* private page: only what site.css doesn't have */
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../onboarding/barlow-400.woff2) format('woff2')}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../onboarding/barlow-600.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(../onboarding/barlow-condensed-700.woff2) format('woff2')}
+.hide{display:none!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#app{min-height:80vh;padding-bottom:50px}
+.card{border:1px solid var(--line);border-radius:10px;padding:20px;max-width:440px}.card h3{margin:0 0 6px;font-size:25px}.card .sub{margin:0 0 14px}
+#app label{display:block;font-weight:600;margin:12px 0 4px}#app label.vh{margin:0}label small{font-weight:400;color:var(--soft)}
+#app input{width:100%;max-width:400px;font:inherit;font-size:18px;padding:11px 12px;border:1.5px solid #7d8a82;border-radius:7px;background:#fff;color:var(--ink);display:block}#app input:focus{outline:3px solid #f5b48c;border-color:var(--pin)}
+.msg{color:#b3261e;font-size:15px;min-height:1.45em;margin:4px 0}#app button{font:inherit;font-weight:600;min-height:46px;padding:10px 18px;border-radius:7px;border:1.5px solid #c2410c;background:#c2410c;color:#fff;cursor:pointer}#app button.alt{background:#fff;color:var(--green);border-color:var(--green)}#app button:disabled{opacity:.55}#app button:focus-visible{outline:3px solid var(--pin);outline-offset:2px}
+.note{background:#eef4ef;border-left:4px solid var(--green);padding:12px 14px;margin-bottom:16px;font-weight:600}.acts{display:flex;gap:8px;flex:none}.opt{margin-top:28px;border-radius:10px}
+.pay,.sum{list-style:none;padding:0;margin:0}.pay li,.sum li{border-bottom:1px solid var(--line);padding:16px 0}.pay h3,.sum h3{margin:0;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.pay h3 span{margin:0;white-space:nowrap}
+.when{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:4px;font-size:17px}.when em{font-style:normal;font-size:13px;font-weight:600;background:#fdebdf;color:#8a3204;border-radius:4px;padding:2px 8px}.nt{color:var(--soft);font-size:15px;margin-top:2px}
+.pay dl,.sum dl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 12px;margin:10px 0 0}.pay dd,.sum dd{font-size:17px;white-space:nowrap}dd.net{font-weight:700}
+.sum{border-top:2px solid var(--ink);margin-top:8px}.sum li.all{background:var(--green);color:#fff;border-radius:6px;padding:16px;margin-top:14px;border:0}.sum .all dt{color:#d5e5da}
+.cash{border:2px solid var(--ink);border-radius:6px;padding:16px;margin-top:8px}.cash b{font-size:20px}
+
+@media(max-width:560px){.pay dl,.sum dl{grid-template-columns:1fr 1fr;gap:8px 12px}.pay dl div,.sum dl div{display:block}}
+@media print{.acts,.opt,.note{display:none!important}h2{break-after:avoid}h2.tot{break-before:page}h2.next{margin-top:14px}.pay li,.sum li{padding:7px 0;break-inside:avoid}.sum li.all{padding:10px 12px;margin-top:8px}.cash{padding:10px 12px}body{font-size:14px}.fine{margin-top:12px;font-size:11px}.rt td{padding:5px 8px 5px 0}}

@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../site.css?v=8">
-<style>.wh{width:100%;max-width:34rem;border-collapse:collapse;margin:1rem 0;font-size:1.05rem}.wh th,.wh td{padding:.7rem .4rem;border-bottom:1px solid #ccc;text-align:left;vertical-align:top}.wh th:last-child,.wh td:last-child{text-align:right;white-space:nowrap}.wh tfoot td{font-weight:600;font-size:1.2rem;border-bottom:0;border-top:2px solid currentColor}.bo{list-style:none;padding:0;max-width:34rem;margin:1rem 0}.bo li{padding:.7rem 0;border-bottom:1px solid #ccc}.bo b{display:block;font-weight:600}.bo.k li{font-size:1.05rem}.wh+h2{margin-top:3rem}.bt{max-width:34rem}</style>
+<style>.wh{width:100%;max-width:34rem;border-collapse:collapse;margin:1rem 0;font-size:1.05rem}.wh th,.wh td{padding:.7rem .4rem;border-bottom:1px solid #ccc;text-align:left;vertical-align:top}.wh th:last-child,.wh td:last-child{text-align:right;white-space:nowrap}.wh tfoot td{font-weight:600;font-size:1.2rem;border-bottom:0;border-top:2px solid currentColor}.bo{list-style:none;padding:0;max-width:34rem;margin:1rem 0}.bo li{padding:.7rem 0;border-bottom:1px solid #ccc}.bo b{display:block;font-weight:600}.bo.k li{font-size:1.05rem}.wh+h2{margin-top:3rem}.bt{max-width:34rem}.calc{max-width:34rem;margin:2.2rem 0 2.6rem;padding:18px 16px 20px;background:#f3f6f3;border-radius:8px;scroll-margin-top:12px}.calc h3{margin:0 0 4px;font-size:26px}.calc .sub{margin-bottom:16px}.f{padding:10px 0 4px}.fr{display:flex;align-items:center;justify-content:space-between;gap:14px}.f label{font-weight:600}.box{display:flex;align-items:center;flex:none;width:8.6rem;height:46px;padding:0 12px;background:#fff;border:1px solid #8a978e;border-radius:6px;font-size:18px}.box:focus-within{outline:3px solid var(--pin);outline-offset:-1px}.box input{flex:1;width:100%;border:0;outline:0;background:none;color:inherit;font:600 18px Barlow,sans-serif;text-align:right;font-variant-numeric:tabular-nums}.f input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:var(--green);cursor:pointer;touch-action:pan-y}.res{margin:14px 0 18px;padding:4px 16px;background:var(--green);color:#fff;border-radius:8px;display:block}.res div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 0;border-bottom:1px solid #41654f}.res div:last-child{border:0}.res dt{color:#d5e5da;font-size:16px}.res dd{font-size:20px;text-align:right;font-variant-numeric:tabular-nums}.res small{display:block;font-weight:400;font-size:14px;color:#d5e5da}.btns{display:flex;flex-wrap:wrap;gap:10px}.btns button{min-height:48px;padding:0 18px;border-radius:6px;border:1px solid var(--green);background:var(--green);color:#fff;font:600 17px Barlow,sans-serif;cursor:pointer}.btns button+button{background:#fff;color:var(--green)}.btns button:focus-visible{outline:3px solid var(--pin);outline-offset:2px}.calc .msg{min-height:1.4em;margin-top:10px;font-weight:600}.calc .lk{width:100%;height:46px;margin-top:6px;padding:0 10px;font:16px Barlow,sans-serif;border:1px solid #8a978e;border-radius:6px}</style>
 </head><body>
 <header><div class="w"><a href="https://peekskilltree.com/">Second Nature Tree Service</a>New Hampshire storm work, December 28 to 30, 2026</div></header>
 <main class="w">
@@ -19,13 +19,36 @@
 <p class="bt">Second Nature Tree takes over your bucket truck and pays it off as we clear storms.</p>
 <ul class="bo k">
 <li><b>Price</b>$50,000</li>
-<li><b>Payments</b>20% goes to you as storm work gets done.</li>
-<li><b>Finish</b>Payments end once the $50,000 is paid off.</li>
+<li><b>Payments</b>20% of the storm work done with your truck goes to you.</li>
+<li><b>Finish</b>The 20% ends once the $50,000 is paid off.</li>
+<li><b>Your 10%</b>Separate from this. You still get 10% of what our own truck does.</li>
 </ul>
+<section class="calc" id="calc">
+<h3>Try the numbers</h3>
+<p class="sub">Slide or type. This is for talking it over and does not change the offer above. The storm numbers are examples.</p>
+<div class="f"><div class="fr"><label for="price">Truck price</label><span class="box">$<input id="price" type="text" inputmode="decimal" autocomplete="off" value="50,000"></span></div>
+<input type="range" id="price-r" aria-label="Truck price, slider" min="0" max="150000" step="1000" value="50000"></div>
+<div class="f"><div class="fr"><label for="pct">Share paid toward the truck</label><span class="box"><input id="pct" type="text" inputmode="decimal" autocomplete="off" value="20">%</span></div>
+<input type="range" id="pct-r" aria-label="Share paid toward the truck, slider" min="0" max="100" step="1" value="20"></div>
+<div class="f"><div class="fr"><label for="storm">What the truck brings in per storm</label><span class="box">$<input id="storm" type="text" inputmode="decimal" autocomplete="off" value="7,700"></span></div>
+<input type="range" id="storm-r" aria-label="What the truck brings in per storm, slider" min="0" max="30000" step="100" value="7700"></div>
+<div class="f"><div class="fr"><label for="year">Storms a year (example)</label><span class="box"><input id="year" type="text" inputmode="decimal" autocomplete="off" value="10"></span></div>
+<input type="range" id="year-r" aria-label="Storms a year (example), slider" min="0" max="40" step="1" value="10"></div>
+<dl class="res" aria-live="polite">
+<div><dt>Paid per storm</dt><dd id="o-pay">$1,540</dd></div>
+<div><dt>Storms until paid off</dt><dd id="o-n">33</dd></div>
+<div><dt>Storm work needed in all</dt><dd id="o-work">$250,000</dd></div>
+<div><dt>Time to pay off</dt><dd id="o-time">About 3.3 years</dd></div>
+</dl>
+<div class="btns"><button type="button" id="send">Send these numbers</button><button type="button" id="reset">Start over</button></div>
+<p class="msg" id="msg" role="status"></p>
+<input class="lk" id="lk" readonly hidden aria-label="Link with these numbers">
+<p class="cap">The link carries your numbers. Whoever opens it sees them here and can change them and send a new link back. This page does not save anything.</p>
+</section>
 <h3>To settle together</h3>
 <p class="sub">Deals like this usually spell these out before anyone signs.</p>
 <ul class="bo">
-<li><b>The 20%</b>What it is figured from, and how soon it is paid after each storm.</li>
+<li><b>The 20%</b>How soon it is paid after each storm, and how the truck's work is tracked.</li>
 <li><b>Slow months</b>Whether there is a minimum payment, or a date the balance is due.</li>
 <li><b>Title</b>Who holds it until the truck is paid off, and whether any loan or lien is on it now.</li>
 <li><b>Insurance</b>Who insures the truck, and who gets paid if it is wrecked before payoff.</li>
@@ -37,4 +60,56 @@
 <p class="bt">Once we agree, it goes in writing for both of us to sign. A lawyer and an accountant should look it over first.</p>
 </main>
 <footer><div class="w"><b><a href="https://peekskilltree.com/">Second Nature Tree Service</a></b><br>Peekskill, NY · <a href="tel:+19143915233">(914) 391-5233</a></div></footer>
+<script>
+(function(){
+var START={price:50000,pct:20,storm:7700,year:10},MAX={price:1e6,pct:100,storm:1e6,year:365},K=Object.keys(START),v={};
+function $(i){return document.getElementById(i)}
+function clean(k,t){var n=parseFloat(String(t).replace(/[^0-9.]/g,''));if(!isFinite(n))n=0;n=Math.min(MAX[k],n);return k==='pct'?Math.round(n*10)/10:Math.round(n)}
+function num(n){return n.toLocaleString('en-US')}
+function money(c){return '$'+(c/100).toLocaleString('en-US',c%100?{minimumFractionDigits:2,maximumFractionDigits:2}:{maximumFractionDigits:0})}
+function work(v){
+ var pay=Math.round(v.storm*v.pct),owed=v.price*100; /* cents */
+ if(!owed)return{pay:money(pay),n:'None',last:'',work:'$0',time:'Nothing to pay off'};
+ if(!v.pct)return{pay:'$0',n:'Never',last:'0% pays nothing',work:'No amount',time:'Never'};
+ var all='$'+num(Math.ceil(v.price/(v.pct/100)-1e-6));
+ if(!pay)return{pay:'$0',n:'Never',last:v.storm?'Too little to pay it off':'No work coming in',work:all,time:'Never'};
+ var n=Math.ceil(owed/pay),last=owed-(n-1)*pay,y=v.year?n/v.year:0,t;
+ if(!v.year)t='Never';
+ else if(y>100)t='Over 100 years';
+ else if(y<1){var m=Math.ceil(y*12);t=m>=12?'About 1 year':'About '+m+(m===1?' month':' months')}
+ else{y=Math.round(y*10)/10;t='About '+y+(y===1?' year':' years')}
+ return{pay:money(Math.min(pay,owed)),n:num(n),last:n>1&&last!==pay?'Last payment '+money(last):'',work:all,time:t};
+}
+window.truckCalc=work;
+function put(id,a,b){var e=$(id);e.textContent=a;if(b){var s=document.createElement('small');s.textContent=b;e.appendChild(s)}}
+function show(skip){
+ K.forEach(function(k){if(skip!==k)$(k).value=num(v[k]);$(k+'-r').value=v[k]});
+ var r=work(v);put('o-pay',r.pay);put('o-n',r.n,r.last);put('o-work',r.work);put('o-time',r.time);
+}
+function say(t){$('msg').textContent=t;$('lk').hidden=true}
+function link(){return location.href.split('#')[0]+'#'+K.map(function(k){return k+'='+v[k]}).join('&')}
+function load(){
+ var h=location.hash.slice(1),got=false;
+ h.split('&').forEach(function(x){var p=x.split('='),k=p[0];if(K.indexOf(k)>-1&&/^\d+(\.\d+)?$/.test(p[1]||'')){v[k]=clean(k,p[1]);got=true}});
+ if(got){show();say('These are the numbers from the link you opened.');$('calc').scrollIntoView()}
+}
+K.forEach(function(k){
+ v[k]=START[k];
+ $(k).addEventListener('input',function(){v[k]=clean(k,this.value);say('');show(k)});
+ $(k).addEventListener('blur',function(){show()});
+ $(k).addEventListener('focus',function(){this.select()});
+ $(k+'-r').addEventListener('input',function(){v[k]=clean(k,this.value);say('');show()});
+});
+$('reset').addEventListener('click',function(){K.forEach(function(k){v[k]=START[k]});show();say('Back to the starting numbers.');history.replaceState(null,'',location.pathname+location.search)});
+$('send').addEventListener('click',function(){
+ var u=link(),t='Truck buyout numbers: $'+num(v.price)+' price, '+v.pct+'%, $'+num(v.storm)+' a storm';
+ function manual(){say('Copy this link and text it:');$('lk').value=u;$('lk').hidden=false;$('lk').select()}
+ function copy(){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(function(){say('Link copied. Paste it into a text.')},manual);else manual()}
+ if(navigator.share&&matchMedia('(pointer:coarse)').matches)navigator.share({text:t,url:u}).then(function(){say('')},function(e){if(!e||e.name!=='AbortError')copy()});
+ else copy();
+});
+window.addEventListener('hashchange',load);
+show();load();
+})();
+</script>
 </body></html>

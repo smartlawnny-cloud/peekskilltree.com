@@ -52,10 +52,13 @@
 @media print{
 @page{margin:16mm}
 body{font-size:11pt}
-header,footer,main>*:not(.terms),.terms .btns{display:none!important}
+header,footer,main>*:not(#terms),.terms .btns{display:none!important}
 main.w{padding:0;max-width:none}
 .terms{max-width:none;margin:0}
 .terms li{padding:5px 0 5px 4px;break-inside:avoid}
 .terms h3{break-after:avoid}
 .pr{border-color:#000;color:#000}
 }
+#sendbox{padding-top:16px}
+#yrs{margin-top:16px}
+.wh[hidden]{display:none}

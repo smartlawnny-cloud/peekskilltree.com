@@ -82,7 +82,7 @@ async function goHome() {
   $('tag').textContent = s ? 'Signed' : 'Ready to sign'; $('tag').classList.toggle('ok', !!s); $('hname').textContent = blank ? blank.info.name : 'No forms here'; $('hsub').textContent = s ? 'Signed and saved here ' + when(s.at) + '. ' + (n ? '' : 'It’s ready for ' + who + ' to pick up.') : 'Fill in your numbers, sign once, and it’s ready for ' + who + ' to pick up here.';
   $('hparts').textContent = ''; (blank ? blank.info.parts : []).forEach(p => { const li = el('li', p.name); li.append(el('small', pagesOf(p))); $('hparts').append(li); });
   show('got', s); $('got').textContent = n ? 'Opened with the pick-up passcode ' + (n > 1 ? n + (n > 9 ? ' times or more' : ' times') + ', last on ' : 'on ') + when(home.downloads[0]) + '.': 'Not opened with the pick-up passcode yet.';
-  $('go').textContent = s ? 'Sign again' : 'Sign now'; $('go').classList.toggle('alt', !!s); show('go', blank); show('mine', s); show('downbox', s); $('cwr').textContent = blank && blank.info.receiver ? blank.info.receiver + '’s, for picking up' : 'The pick-up passcode'; view('home');
+  $('go').textContent = s ? 'Sign again' : 'Sign now'; $('go').classList.toggle('alt', !!s); show('go', blank); show('mine', s); show('downbox', s); $('cwr').textContent = blank && blank.info.receiver ? blank.info.receiver + '’s, for picking up' : 'The pick-up passcode'; drawPapers(); $('psub').textContent = who + ' can download each one as soon as you add it.'; view('home');
 }
 $('go').onclick = () => busy($('go'), 'Opening…', async () => { try { note(); await loadLibs(); $('signnote').textContent = blank.info.note || ''; view('sign'); await SIGN.open(blank.pdf.slice(), blank.info.name + '.pdf', blank.info.spots, save); } catch (e) { view('home'); note(e.message, 1); } });
 async function save(pdf) { const { spots, note: _, ...info } = blank.info; await sendFile('signed', key, info, pdf); picked = null; setTimeout(async () => { SIGN.close(); try { await goHome(); note('Signed and saved to this page.'); } catch (e) { note('It’s saved, but this page didn’t refresh: ' + e.message, 1); view('home'); } }, 0); }
@@ -94,17 +94,55 @@ $('chf').onsubmit = async e => {
   await busy($('chb'), 'Changing…', async () => { try { await api('passcode', { role: r, ...(await person(p, r, key)) }); salts = (await call('state')).salts; $('cn').value = ''; $('opt').open = false; if (r === 'receiver') give(blank && blank.info.receiver, p.trim()); note(r === 'receiver' ? 'Changed. The old one no longer works.' : 'Your passcode is changed.'); scrollTo(0, 0); } catch (x) { $('chm').textContent = x.message; } });
 };
 
+/* ---------- other papers: certificates the signer adds, picked up with the forms ---------- */
+const PAPERS = [['extra1', 'General liability insurance'], ['extra2', 'Auto insurance'], ['extra3', 'Workers’ comp insurance']], day = t => new Date(t).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+let slot = null;
+function drawPapers() {
+  show('papers', home.extras); $('plist').textContent = ''; if (!home.extras) return;
+  PAPERS.forEach(([kind, name]) => {
+    const f = home.extras.find(x => x.kind === kind), d = el('div', null, 'get'), t = el('div'), a = el('div', null, 'acts'), add = el('button', f ? 'Replace' : 'Add PDF', 'alt'); t.append(el('b', name), el('small', f ? 'Added ' + day(f.at) : 'Not added yet'));
+    add.type = 'button'; add.setAttribute('aria-label', (f ? 'Replace ' : 'Add ') + name); add.onclick = () => { slot = { kind, name, b: add }; $('pfile').value = ''; $('pfile').click(); }; a.append(add);
+    if (f) { const x = el('button', 'Remove', 'alt red'); x.type = 'button'; x.setAttribute('aria-label', 'Remove ' + name); x.onclick = () => { if (confirm('Remove ' + name + '?')) busy(x, 'Removing…', async () => { try { await api('remove', { kind }); home = await api('home'); drawPapers(); note('Removed: ' + name + '.'); } catch (e) { note(e.message, 1); } }); }; a.append(x); }
+    d.append(t, a); $('plist').append(d);
+  });
+}
+$('pfile').onchange = () => {
+  const f = $('pfile').files[0], s = slot; if (!f || !s) return;
+  busy(s.b, 'Adding…', async () => { try {
+    note(); if (f.size > 8e6) throw new Fail('That file is over 8 MB. Pick a smaller PDF.', 0); await loadLibs(); const raw = new Uint8Array(await f.arrayBuffer()), flat = await joinable(raw), info = { name: s.name, sender: blank ? blank.info.sender : '' }; if (flat !== raw) info.own = raw.length;
+    if (raw.length + (flat === raw ? 0 : flat.length) > 19e6) throw new Fail('That file is too big for this page. Pick a smaller PDF.', 0);
+    await sendFile(s.kind, key, info, flat === raw ? raw : join(raw, flat)); home = await api('home'); drawPapers(); note('Added: ' + s.name + '.');
+  } catch (e) { note(e instanceof Fail ? e.message : 'That file couldn’t be added: ' + e.message, 1); scrollTo(0, 0); } });
+};
+// A version of the PDF that can be joined to the others. Most go in as they are; locked ones and fill-in forms are fixed onto plain pages first.
+async function joinable(raw) {
+  const { PDFDocument, PDFName } = PDFLib; let see, d; try { see = await PDFJS.getDocument({ data: raw.slice(), isEvalSupported: false, useSystemFonts: true, verbosity: 0 }).promise; } catch (e) { throw new Fail(/password/i.test(e.message) ? 'That PDF needs a password to open. Pick a copy without one.' : 'That file isn’t a PDF this page can read.', 0); }
+  try { d = await PDFDocument.load(raw, { updateMetadata: false }); if (d.catalog.has(PDFName.of('AcroForm'))) { const f = d.getForm(); if (!f.getFields().length) return raw; f.flatten(); return await d.save(); } return raw; } catch (e) { return pictures(see); }
+}
+async function pictures(see) {
+  const o = await PDFLib.PDFDocument.create(); for (let i = 1; i <= see.numPages; i++) { const g = await see.getPage(i), one = g.getViewport({ scale: 1 }), v = g.getViewport({ scale: 2.4 }), c = document.createElement('canvas'); c.width = Math.ceil(v.width); c.height = Math.ceil(v.height); const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); await g.render({ canvasContext: x, viewport: v }).promise; const im = await o.embedJpg(un(c.toDataURL('image/jpeg', .88).split(',')[1])); const pg = o.addPage(); pg.setSize(one.width, one.height); pg.drawImage(im, { x: 0, y: 0, width: one.width, height: one.height }); c.width = c.height = 0; }
+  return o.save();
+}
+
 /* ---------- the pick-up side ---------- */
 const title = i => [i.sender, i.name, 'signed'].filter(Boolean).join(' - ') + '.pdf';
 function hand(bytes, name) { const u = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' })), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 120000); }
 async function goGet() {
-  home = await api('home'); const s = home.signed; $('glist').textContent = ''; show('all', s);
-  if (!s) { $('gname').textContent = 'Not signed yet'; $('gsub').textContent = 'The signed forms will be here once they’re ready.'; return view('get'); }
-  picked = await fetchFile(s, key, 'signed'); const i = picked.info, n = i.parts.length; $('gname').textContent = (i.sender ? i.sender + ': ' : '') + 'signed forms'; $('gsub').textContent = 'Signed ' + new Date(s.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  home = await api('home'); const s = home.signed, more = home.extras || []; $('glist').textContent = ''; show('all', s || more.length);
+  if (!s && !more.length) { $('gname').textContent = 'Not signed yet'; $('gsub').textContent = 'The signed forms will be here once they’re ready.'; return view('get'); }
+  picked = s ? await fetchFile(s, key, 'signed') : null; const papers = []; for (const m of more) { const f = await fetchFile(m, key, m.kind), own = f.info.own; papers.push({ name: f.info.name, sender: f.info.sender, own: own ? f.pdf.slice(0, own) : f.pdf, flat: own ? f.pdf.slice(own) : f.pdf }); }
+  const i = picked && picked.info, parts = i ? i.parts : [], from = i ? i.sender : papers[0].sender, n = parts.length, k = papers.length, count = (x, w) => x + ' ' + w + (x === 1 ? '' : 's');
+  $('gname').textContent = (from ? from + ': ' : '') + (s ? k ? 'signed forms and insurance' : 'signed forms' : 'insurance'); $('gsub').textContent = s ? 'Signed ' + new Date(s.at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : 'The forms aren’t signed yet.';
   const wire = (x, f) => { x.onclick = () => busy(x, 'Downloading…', async () => { try { note(); await f(); } catch (e) { note(e.message, 1); } }); };
-  $('allsub').textContent = n > 1 ? 'All ' + n + ' forms in one PDF' : 'One PDF'; wire($('allb'), async () => hand(picked.pdf, title(i)));
-  if (n > 1) i.parts.forEach(p => { const d = el('div', null, 'get'), x = el('button', 'Download', 'alt'); x.type = 'button'; x.setAttribute('aria-label', 'Download ' + p.name); d.append(el('b', p.name), x); $('glist').append(d);
-    wire(x, async () => { await loadLibs(); const { PDFDocument } = PDFLib, a = await PDFDocument.load(picked.pdf), o = await PDFDocument.create(); (await o.copyPages(a, Array.from({ length: p.to - p.from + 1 }, (_, k) => p.from - 1 + k))).forEach(y => o.addPage(y)); hand(await o.save(), title({ sender: i.sender, name: p.name })); }); });
+  const row = (name, f) => { const d = el('div', null, 'get'), x = el('button', 'Download', 'alt'); x.type = 'button'; x.setAttribute('aria-label', 'Download ' + name); d.append(el('b', name), x); $('glist').append(d); wire(x, f); };
+  $('allsub').textContent = [n && count(n, 'form'), k && count(k, 'insurance certificate')].filter(Boolean).join(' and ') + ' in one PDF'; let whole = null;
+  wire($('allb'), async () => {
+    if (!k) return hand(picked.pdf, title(i));
+    if (!whole) { await loadLibs(); const { PDFDocument } = PDFLib, o = await PDFDocument.create(); for (const b of [picked && picked.pdf, ...papers.map(p => p.flat)]) if (b) { const a = await PDFDocument.load(b); (await o.copyPages(a, a.getPageIndices())).forEach(y => o.addPage(y)); } whole = await o.save(); }
+    hand(whole, [from, s ? i.name : 'Insurance', s ? 'signed, with insurance' : ''].filter(Boolean).join(' - ') + '.pdf');
+  });
+  if (n > 1) parts.forEach(p => row(p.name, async () => { await loadLibs(); const { PDFDocument } = PDFLib, a = await PDFDocument.load(picked.pdf), o = await PDFDocument.create(); (await o.copyPages(a, Array.from({ length: p.to - p.from + 1 }, (_, k) => p.from - 1 + k))).forEach(y => o.addPage(y)); hand(await o.save(), title({ sender: i.sender, name: p.name })); }));
+  papers.forEach(p => row(p.name, async () => hand(p.own, [p.sender, p.name].filter(Boolean).join(' - ') + '.pdf')));
   view('get');
 }
 

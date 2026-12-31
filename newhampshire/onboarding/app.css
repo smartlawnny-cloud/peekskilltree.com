@@ -41,3 +41,4 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--pin)!importan
 #again{position:fixed;inset:0;z-index:20;background:#e9efea;display:grid;place-items:center;padding:16px}
 .foot{font-size:15px;color:var(--soft);margin-top:12px}
 #allb{width:100%;min-height:54px;font-size:18px}#all .sub{text-align:center;margin:6px 0 14px!important}
+.acts{display:flex;gap:8px;flex:none}@media(max-width:480px){#plist .get{flex-wrap:wrap}#plist .get>div:first-child{flex:1 1 100%}}

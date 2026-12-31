@@ -5,7 +5,7 @@
 <meta name="description" content="Sign and pick up onboarding documents.">
 <meta property="og:title" content="Onboarding documents"><meta property="og:description" content="Sign and pick up onboarding documents.">
 <link rel="canonical" href="https://peekskilltree.com/newhampshire/onboarding/">
-<link rel="stylesheet" href="../site.css?v=7"><link rel="stylesheet" href="app.css?v=2">
+<link rel="stylesheet" href="../site.css?v=7"><link rel="stylesheet" href="app.css?v=3">
 </head><body data-api="https://onboarding-documents.autumn-hall-f3ad.workers.dev">
 <header><div class="w"><a href="/newhampshire/">Second Nature Tree Service</a>New Hampshire storm work, December 28 to 30, 2026</div></header>
 <nav aria-label="Pages"><ul><li><a href="/newhampshire/">Job Sheet</a></li><li><a href="/newhampshire/maps/">Maps</a></li><li><a href="/newhampshire/photos/">Photos</a></li><li><a href="/newhampshire/reimbursements/">Receipts</a></li><li><a href="/newhampshire/safety/">Safety</a></li><li><a href="/newhampshire/onboarding/" aria-current="page">Documents</a></li></ul></nav>
@@ -44,6 +44,7 @@
 <div class="copy"><code id="g1"></code><button class="alt" type="button" data-c="g1">Copy</button></div><div class="copy"><code id="g2"></code><button class="alt" type="button" data-c="g2">Copy</button></div></div>
 <div class="card" id="todo"><p class="tag" id="tag"></p><h3 id="hname"></h3><p class="sub" id="hsub"></p><ol class="parts" id="hparts"></ol>
 <div class="row"><button type="button" id="go">Sign now</button><button class="alt hide" type="button" id="mine">Download my copy</button></div><p class="foot hide" id="got"></p></div>
+<div class="card hide" id="papers"><h3>Insurance certificates</h3><p class="sub" id="psub"></p><div id="plist"></div><input type="file" id="pfile" accept="application/pdf,.pdf" class="hide" tabindex="-1" aria-hidden="true"></div>
 <details class="card" id="opt"><summary>Passcodes and taking it down</summary><div>
 <form id="chf" novalidate><label for="cw">Change which passcode?</label><select id="cw"><option value="receiver" id="cwr">The pick-up passcode</option><option value="signer">Mine, for signing</option></select>
 <label for="cn">New passcode <small>8 characters or more</small></label><input type="text" id="cn" autocomplete="off" autocapitalize="none" spellcheck="false"><div class="msg" id="chm" role="alert"></div><button class="alt" type="submit" id="chb">Change it</button></form>
@@ -73,5 +74,5 @@
 <div><span id="left" role="status"></span><button class="alt" id="more" type="button">Add something</button><button class="alt hide" id="next" type="button">Next spot</button><button id="save" type="button">Save to this page</button></div></div>
 <div id="sheet" class="hide" role="dialog" aria-modal="false" aria-labelledby="shl"><div><label for="shi" id="shl"></label><input type="text" id="shi" autocomplete="off" spellcheck="false"><div class="row"><button class="alt" type="button" id="shs">Smaller</button><button class="alt" type="button" id="shb">Bigger</button><button class="alt" type="button" id="shr">Remove</button><button type="button" id="shd">Done</button></div></div></div>
 <div id="again" class="hide" role="dialog" aria-modal="true" aria-labelledby="agh"><form class="card narrow" id="agf" novalidate><h3 id="agh">Still there?</h3><p class="sub">The page locked itself after a while. Enter your passcode to pick up where you left off.</p><label for="agp">Passcode</label><input type="password" id="agp" autocomplete="current-password" autocapitalize="none" spellcheck="false"><div class="msg" id="agm" role="alert"></div><div class="row"><button type="submit" id="agb">Unlock</button><button class="alt" type="button" id="agx">Log out</button></div></form></div>
-<script src="sign.js?v=1"></script><script src="app.js?v=2"></script>
+<script src="sign.js?v=1"></script><script src="app.js?v=3"></script>
 </body></html>

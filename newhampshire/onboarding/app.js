@@ -139,7 +139,7 @@ $('havey').onclick = () => { if (!have || !$('havec').checked) return; const id 
 const SOON = [['extra1', 'general liability'], ['extra2', 'auto']], BACK = Date.parse('2027-01-05T05:00:00Z');
 function soon(more) {
   const w = SOON.filter(x => !more.some(m => m.kind === x[0])).map(x => x[1]), two = w.length > 1, it = two ? 'them' : 'it';
-  const news = two ? 'My liability agent is back Monday, January 4, and I’m working with my auto agent on that one now. ' : w[0] === 'auto' ? 'I’m working with my agent on it now. ' : 'My agent is back Monday, January 4. ';
+  const news = w[0] === 'auto' ? '' : 'My ' + (two ? 'liability ' : '') + 'agent is back Monday, January 4. ';
   show('soon', w.length); $('soon').textContent = w.length ? 'Still to come: my ' + w.join(' and ') + ' insurance certificate' + (two ? 's' : '') + '. ' + (Date.now() < BACK ? news : '') + 'I’ll add ' + it + ' here once I have ' + it + '.' : '';
 }
 const title = i => [i.sender, i.name, 'signed'].filter(Boolean).join(' - ') + '.pdf';

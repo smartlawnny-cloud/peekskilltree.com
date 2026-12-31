@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Truck buyout options | Second Nature Tree Service</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=8">
+<link rel="stylesheet" href="../withholding/truck.css?v=3">
+<link rel="stylesheet" href="review.css?v=1">
+</head><body>
+<header><div class="w"><a href="https://peekskilltree.com/">Second Nature Tree Service</a>Truck buyout options, for review</div></header>
+<main class="w">
+<div class="tabs" role="tablist" aria-label="Options">
+<button type="button" role="tab" id="t-clean" aria-controls="p-clean" aria-selected="true">Clean buyout</button>
+<button type="button" role="tab" id="t-storm" aria-controls="p-storm" aria-selected="false" tabindex="-1">Paid from storm work</button>
+<button type="button" role="tab" id="t-ref" aria-controls="p-ref" aria-selected="false" tabindex="-1">Referral share</button>
+</div>
+<section id="p-clean" role="tabpanel" aria-labelledby="t-clean">
+<h2>Clean buyout</h2>
+<p class="bt">The traditional way: a set price, a down payment and even monthly payments. The storm share stays separate. Below is the page the seller sees.</p>
+<iframe id="seller" src="../withholding/?v=11" title="The page the seller sees"></iframe>
+</section>
+<section id="p-storm" role="tabpanel" aria-labelledby="t-storm" hidden>
+<h2>Paid from storm work</h2>
+<p class="bt">The same loan, worked out as a share of storm work. This is for planning and is not on the seller's page.</p>
+<div class="calc">
+<p class="sub">The storm numbers are examples.</p>
+<div class="f"><div class="fr"><label for="price">Truck price</label><span class="box">$<input id="price" type="text" inputmode="decimal" autocomplete="off" value="50,000"></span></div>
+<input type="range" id="price-r" aria-label="Truck price, slider" min="0" max="150000" step="1000" value="50000"></div>
+<div class="f"><div class="fr"><label for="down">Down payment</label><span class="box">$<input id="down" type="text" inputmode="decimal" autocomplete="off" value="5,000"></span></div>
+<input type="range" id="down-r" aria-label="Down payment, slider" min="0" max="50000" step="500" value="5000"></div>
+<div class="f"><div class="fr"><label for="years">Years to pay it off</label><span class="box"><input id="years" type="text" inputmode="decimal" autocomplete="off" value="5"></span></div>
+<input type="range" id="years-r" aria-label="Years to pay it off, slider" min="1" max="15" step="1" value="5"></div>
+<div class="f"><div class="fr"><label for="rate">Yearly interest</label><span class="box"><input id="rate" type="text" inputmode="decimal" autocomplete="off" value="5">%</span></div>
+<input type="range" id="rate-r" aria-label="Yearly interest, slider" min="0" max="15" step="0.5" value="5"></div>
+<div class="f"><div class="fr"><label for="storms">Storms a year (example)</label><span class="box"><input id="storms" type="text" inputmode="decimal" autocomplete="off" value="10"></span></div>
+<input type="range" id="storms-r" aria-label="Storms a year (example), slider" min="0" max="40" step="1" value="10"></div>
+<div class="f"><div class="fr"><label for="each">What the truck brings in per storm (example)</label><span class="box">$<input id="each" type="text" inputmode="decimal" autocomplete="off" value="7,700"></span></div>
+<input type="range" id="each-r" aria-label="What the truck brings in per storm (example), slider" min="0" max="30000" step="100" value="7700"></div>
+<div class="f"><div class="fr"><label for="cut">Referral share per storm</label><span class="box"><input id="cut" type="text" inputmode="decimal" autocomplete="off" value="10">%</span></div>
+<input type="range" id="cut-r" aria-label="Referral share per storm, slider" min="0" max="30" step="1" value="10"></div>
+<dl class="res" aria-live="polite">
+<div class="big"><dt>Share of storm work that covers the payment</dt><dd id="o-share"></dd></div>
+<div><dt>With the referral share added</dt><dd id="o-both"></dd></div>
+<div><dt>Loan payment per month</dt><dd id="o-month"></dd></div>
+<div><dt>Loan payment per year</dt><dd id="o-year"></dd></div>
+<div><dt>Needed from each storm</dt><dd id="o-per"></dd></div>
+<div><dt>Interest in all</dt><dd id="o-int"></dd></div>
+<div><dt>Paid for the truck in all</dt><dd id="o-all"></dd></div>
+</dl>
+<p class="why" id="why" role="status" hidden></p>
+<p class="cap">The figures assume even monthly payments with none skipped.</p>
+<div class="btns"><button type="button" id="reset1">Start over</button></div>
+</div>
+</section>
+<section id="p-ref" role="tabpanel" aria-labelledby="t-ref" hidden>
+<h2>Referral share</h2>
+<p class="bt">See how a slow drop would add up. The numbers here are examples, not an offer, and are not on the seller's page.</p>
+<div class="calc">
+<div class="f"><div class="fr"><label for="start">Starting share (example)</label><span class="box"><input id="start" type="text" inputmode="decimal" autocomplete="off" value="10">%</span></div>
+<input type="range" id="start-r" aria-label="Starting share (example), slider" min="0" max="30" step="1" value="10"></div>
+<div class="f"><div class="fr"><label for="drop">Goes down each year by (example)</label><span class="box"><input id="drop" type="text" inputmode="decimal" autocomplete="off" value="1">%</span></div>
+<input type="range" id="drop-r" aria-label="Goes down each year by (example), slider" min="0" max="5" step="0.5" value="1"></div>
+<div class="f"><div class="fr"><label for="storms2">Storms a year (example)</label><span class="box"><input id="storms2" type="text" inputmode="decimal" autocomplete="off" value="10"></span></div>
+<input type="range" id="storms2-r" aria-label="Storms a year (example), slider" min="0" max="40" step="1" value="10"></div>
+<div class="f"><div class="fr"><label for="each2">What a storm brings in (example)</label><span class="box">$<input id="each2" type="text" inputmode="decimal" autocomplete="off" value="7,700"></span></div>
+<input type="range" id="each2-r" aria-label="What a storm brings in (example), slider" min="0" max="30000" step="100" value="7700"></div>
+<table class="wh yrs"><thead><tr><th>Year</th><th>Share</th><th>Paid that year</th></tr></thead><tbody id="rows"></tbody>
+<tfoot><tr><td>Total</td><td></td><td id="total"></td></tr></tfoot></table>
+<p class="cap" id="end" role="status"></p>
+<div class="btns"><button type="button" id="reset2">Start over</button></div>
+</div>
+</section>
+</main>
+<footer><div class="w"><b><a href="https://peekskilltree.com/">Second Nature Tree Service</a></b><br>Peekskill, NY · <a href="tel:+19143915233">(914) 391-5233</a></div></footer>
+<script src="review.js?v=1"></script>
+</body></html>

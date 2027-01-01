@@ -64,3 +64,4 @@ main.w{padding:0;max-width:none}
 #refcalc{margin:1.4rem 0}
 #refcalc .why{margin-top:14px}
 .box input::placeholder{color:#5f6d64;font-weight:400}
+#truck,#calc,#terms,#refcalc{scroll-margin-top:100px}

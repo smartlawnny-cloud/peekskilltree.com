@@ -8,13 +8,15 @@
 .sw2{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px;font-weight:600;cursor:pointer}
 .pack input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--green);margin:0}
 #prog{color:var(--soft);font-weight:600}
-#list{columns:2;column-gap:36px}#list section{break-inside:avoid;padding-top:6px}#list h3{margin:14px 0 4px}
-#list ul{list-style:none;padding:0}#list li{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)}
+#list section{padding-top:6px}#list h3{margin:14px 0 4px}
+#list ul{list-style:none;padding:0}#list section>ul>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start;border-bottom:1px solid var(--line)}#list .row{display:flex;align-items:center;gap:8px}
+#list .pk{padding:4px 0}#list .pk li{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:40px;padding:5px 0}#list .pk li+li{border-top:1px dotted var(--line)}#list .pk a{color:var(--link);font-weight:600;line-height:1.25;display:block;padding:2px 0}#list .pk small{display:block;color:var(--soft);font-size:14px;line-height:1.25}#list .pk b{flex:none;font-weight:600;font-size:15px;max-width:7.5em;text-align:right}
+#seen{color:var(--soft);font-size:13px;margin-top:10px}
 #list label{display:flex;align-items:center;gap:12px;flex:1;min-height:48px;padding:6px 0;cursor:pointer;font-size:17px;line-height:1.3}
 #list input:checked+span{color:var(--soft);text-decoration:line-through}
-#list li button{flex:none;font-size:14px;min-height:36px;padding:4px 10px;color:var(--link)}#list li button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:#fff}
+#list .row button{flex:none;font-size:14px;min-height:36px;padding:4px 10px;color:var(--link)}#list .row button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:#fff}
 .empty{padding:14px 0;color:var(--soft)}
 #add{margin-top:24px;max-width:460px}#add label{font-weight:600}#add div{display:flex;gap:8px;margin-top:4px}#add input{flex:1;min-height:44px;border:1px solid #7d8c82;border-radius:6px;padding:8px 12px;background:#fff}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}#msg{min-height:1.5em;margin-top:8px;font-weight:600}
-@media(max-width:700px){#list{columns:1}}
-@media print{nav,.seg,#opts,#add,.acts,#msg,.pack .fine,#list li button,footer{display:none!important}#list label{min-height:0;font-size:13px}}
+@media(max-width:700px){#list section>ul>li{grid-template-columns:minmax(0,1fr)}#list .pk{padding:0 0 8px 34px}}
+@media print{nav,.seg,#opts,#add,.acts,#msg,.pack .fine,#list .row button,footer,#list.pack .pk{display:none!important}#list .pk li{min-height:0;padding:1px 0}#list .pk a{color:inherit}#list label{min-height:0;font-size:13px}}

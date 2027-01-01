@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Utility storm map | Second Nature Tree Service</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=8">
+<link rel="stylesheet" href="map.css?v=1">
+</head><body>
+<header><div class="w"><a href="/newhampshire/">Second Nature Tree Service</a>New Hampshire storm work, December 28 to 30, 2026</div></header>
+<nav aria-label="Pages"><ul><li><a href="/newhampshire/">Job Sheet</a></li><li><a href="/newhampshire/maps/">Maps</a></li><li><a href="/newhampshire/photos/">Photos</a></li><li><a href="/newhampshire/reimbursements/">Receipts</a></li><li><a href="/newhampshire/safety/">Safety</a></li><li><a href="/newhampshire/onboarding/">Onboarding</a></li></ul></nav>
+<main class="w">
+<h2>Who each utility calls for storm work</h2>
+<p class="sub" id="lead"></p>
+<p class="dl"><a class="btn" href="utility-storm-map-table.xlsx" download>Download the full table</a></p>
+<div class="tabs" role="tablist" aria-label="Views"><button role="tab" data-t="map">Map</button><button role="tab" data-t="con">Contractors</button><button role="tab" data-t="how">How it works</button><button role="tab" data-t="sign">Sign up</button></div>
+<section class="pane" id="map"><div class="seg" role="group" aria-label="Map area"><button data-v="ne">Northeast</button><button data-v="us">Whole country</button></div>
+<div id="svg"></div><ul class="key" id="key"></ul><div id="pick"></div>
+<div class="proof"><div><span class="dot d1"></span><span><b>On record:</b> utility, state or contract paper, 2024 or later</span></div><div><span class="dot d2"></span><span><b>Older record:</b> the same, from before 2024</span></div><div><span class="dot d3"></span><span><b>News or town notice</b></span></div><div><span class="dot d4"></span><span><b>The contractor's own claim,</b> nobody else backs it up</span></div></div>
+<h2 id="stn" tabindex="-1"></h2><p class="sub">Tap a company for the source.</p><div id="us"></div></section>
+<section class="pane" id="con" hidden><h2>The same names keep coming up</h2><p class="sub">How many utilities each company shows up at. Tap one to see where.</p>
+<div class="seg" role="group" aria-label="Kind of company"><button data-k="tree">Tree companies</button><button data-k="line">Line companies</button></div>
+<div style="display:flex;gap:10px;margin:0 0 12px"><select id="reg" aria-label="Area"><option value="ne">Maine to Pennsylvania</option><option value="us">Whole country</option></select></div>
+<input type="search" id="q" placeholder="Find a company" aria-label="Find a company"><div id="cl" style="margin-top:10px"></div></section>
+<section class="pane" id="how" hidden><h2>How a storm job comes down the line</h2><p class="sub">The utility pays at the top, and the work passes down.</p>
+<ol class="flow"><li><h3>The utility</h3><p>Calls the contractors already working on its property first. Then it asks for more help two ways: through its regional group of utilities, and by phoning contractors directly.</p></li>
+<li><h3>Its regular tree contractor</h3><p>Trims the lines all year and has to add storm crews when asked. In the Northeast the names that come up most are Asplundh, Lewis, Lucas, Davey and Nelson.</p></li>
+<li><h3>Storm companies and aggregators</h3><p>Some sign storm contracts ahead of time, then bring in smaller companies to work under them. Divergent, Center Phase and Optimal Recovery describe themselves this way.</p></li>
+<li class="you"><h3>Small tree companies</h3><p>They work under one of the two above. At Eversource, the foreman still does the utility's own safety sign-up.</p></li></ol>
+<h2>What the records say</h2><div id="facts"></div>
+<h2 style="margin-top:26px">The regional groups</h2><p class="sub">Utilities lend each other crews through these. Most public member lists are old, so treat the areas as approximate.</p><div id="mag"></div></section>
+<section class="pane" id="sign" hidden><h2>Companies that take on smaller crews</h2><p class="sub">This comes from each company's own pages. None of them has been contacted.</p><div id="sc"></div>
+<h2 style="margin-top:26px">Utilities near the Hudson Valley</h2><p class="sub">How each one says to register as a vendor.</p><div id="su"></div>
+<h2 style="margin-top:26px">Debris companies are a different line of work</h2><p>AshBritt, CrowderGulf, DRC and Ceres haul storm debris for federal, state and local governments. That's separate from clearing trees off power lines. <a href="https://www.equipmentworld.com/business/article/14970162/seeking-storm-cleanup-work-heres-what-you-need-to-know">Equipment World, 2025</a></p></section>
+<div class="fine"><p><b>How sure is this?</b> Every link comes from a page that was opened and read, checked December 31, 2026. “Not found” means no public page named anyone, not that nobody is hired. A company used in one past storm may not be used now. Short names in reports, like “Nelson”, are read as the full company name. Service areas are approximate. Utilities change contractors, so confirm before you count on a name.</p></div>
+</main>
+<footer><div class="w"><b><a href="https://peekskilltree.com/">Second Nature Tree Service</a></b><br>Peekskill, NY · <a href="tel:+19143915233">(914) 391-5233</a></div></footer>
+<script src="data.js?v=1"></script>
+<script src="map.js?v=1"></script>
+</body></html>
